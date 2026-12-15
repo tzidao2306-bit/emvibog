@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
+<title>Em Vi - Bông | Chăm Sóc & Hẹn Hò</title>
+<style>
+:root{--bg:#f4f7fb;--panel:#ffffff;--panel2:#eef3f9;--border:rgba(95,130,170,.22);--text:#252c38;--muted:#6c7b91;--accent:#4f79a8;--accent2:#85aed9;--accent-soft:rgba(79,121,168,.14);--shadow:rgba(55,80,115,.18)}
+[data-theme="sakura"]{--bg:#fff1f5;--panel:#fff;--panel2:#ffe6ef;--border:rgba(255,110,155,.24);--text:#3b2430;--muted:#8c6a7a;--accent:#ff5c8d;--accent2:#ff94b6;--accent-soft:rgba(255,92,141,.14);--shadow:rgba(215,115,150,.2)}
+[data-theme="lavender"]{--bg:#f5f0ff;--panel:#fff;--panel2:#ece2ff;--border:rgba(155,115,235,.24);--text:#2e2342;--muted:#776696;--accent:#8e61eb;--accent2:#b696fa;--accent-soft:rgba(142,97,235,.15);--shadow:rgba(130,95,200,.2)}
+[data-theme="peach"]{--bg:#fff5ee;--panel:#fff;--panel2:#ffe8db;--border:rgba(255,145,105,.24);--text:#40271f;--muted:#8f6b5e;--accent:#f27657;--accent2:#ffa68f;--accent-soft:rgba(242,118,87,.15);--shadow:rgba(210,120,90,.2)}
+[data-theme="night"]{--bg:#15141c;--panel:#211e2b;--panel2:#2c2838;--border:rgba(255,255,255,.1);--text:#f7f4fb;--muted:#a9a0ba;--accent:#ff6392;--accent2:#ff96b7;--accent-soft:rgba(255,99,146,.18);--shadow:rgba(0,0,0,.6)}
+[data-theme="noir"]{--bg:#0e1015;--panel:#181b24;--panel2:#222734;--border:rgba(255,255,255,.09);--text:#f0f4fa;--muted:#8e98ad;--accent:#689ad4;--accent2:#9bc2ed;--accent-soft:rgba(104,154,212,.18);--shadow:rgba(0,0,0,.65)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;display:flex;justify-content:center;align-items:center;padding:6px;transition:background .35s,color .35s}
+.app{width:100%;max-width:428px;background:var(--panel);border:1px solid var(--border);border-radius:24px;overflow:hidden;box-shadow:0 20px 55px var(--shadow);position:relative}
+.header{padding:10px 12px 8px;display:flex;justify-content:space-between;align-items:center;gap:6px;border-bottom:1px solid var(--border)}
+.id-block{display:flex;flex-direction:column;min-width:0}
+.id-name{font-weight:800;font-size:.94rem;display:flex;align-items:center;gap:5px}
+.lv-badge{font-size:.66rem;font-weight:700;background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent);padding:1px 7px;border-radius:999px;white-space:nowrap}
+.xp-line{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:.66rem;color:var(--muted)}
+.xp-track{width:88px;height:6px;border-radius:999px;background:var(--panel2);overflow:hidden}
+.xp-fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .35s}
+.top-right{display:flex;align-items:center;gap:5px}
+.coin-pill{background:var(--panel2);border:1px solid var(--border);padding:4px 9px;border-radius:999px;font-size:.75rem;font-weight:700;display:flex;align-items:center;gap:3px}
+.sm-btn{width:29px;height:29px;border-radius:50%;border:1px solid var(--border);background:var(--panel2);color:var(--text);font-size:.82rem;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.sm-btn:active{transform:scale(.92)}
+.care-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:7px 10px;border-bottom:1px solid var(--border)}
+.mini-stat{display:flex;flex-direction:column;gap:3px;font-size:.65rem;color:var(--muted)}
+.mini-stat-top{display:flex;justify-content:space-between;font-weight:600}
+.mini-bar{height:5px;border-radius:999px;background:var(--panel2);overflow:hidden}
+.mini-bar>div{height:100%;border-radius:999px;transition:width .3s}
+.stage{position:relative;width:100%;height:420px;overflow:hidden;cursor:pointer;touch-action:none;background:linear-gradient(180deg,#f7faff 0%,#e9f1fa 58%,#d9e6f4 100%);transition:background .55s}
+.stage.scary-bg{background:radial-gradient(circle at 50% 25%,#32283d 0%,#1a1421 62%,#0d0a12 100%)!important}
+.stage-bg-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.stage-blush-aura{position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,rgba(255,120,165,.26),transparent 65%);opacity:0;pointer-events:none;z-index:2;transition:opacity .4s}
+.speech-box{position:absolute;top:9px;left:10px;right:10px;z-index:9;pointer-events:none;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.speech-bubble{background:rgba(255,255,255,.94);color:#2b222c;border:1.5px solid rgba(110,145,185,.34);border-radius:16px;padding:8px 12px;font-size:.83rem;font-weight:600;line-height:1.34;max-width:89%;box-shadow:0 8px 20px rgba(0,0,0,.14);backdrop-filter:blur(8px)}
+.speech-bubble.scary{background:rgba(22,16,28,.92);color:#ffdbe6;border-color:rgba(255,80,120,.5)}
+.speech-bubble.pop{animation:bPop .22s ease}
+@keyframes bPop{0%{transform:scale(.94) translateY(4px);opacity:.5}100%{transform:scale(1) translateY(0);opacity:1}}
+.speech-tags{display:flex;gap:5px;flex-wrap:wrap}
+.tag-pill{font-size:.64rem;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(24,22,32,.74);color:#fff;backdrop-filter:blur(6px)}
+.tag-pill.alert{background:#e03462}
+.stage-tools{position:absolute;bottom:10px;right:10px;z-index:9;display:flex;flex-direction:column;gap:5px}
+.tool-fab{background:rgba(24,22,32,.76);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px 10px;font-size:.69rem;font-weight:700;cursor:pointer;backdrop-filter:blur(8px)}
+.tool-fab:active{transform:scale(.93)}
+.mode-indicator{position:absolute;bottom:10px;left:10px;z-index:9;background:rgba(24,22,32,.76);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px 11px;font-size:.69rem;font-weight:700;pointer-events:none;backdrop-filter:blur(8px)}
+#charWrap{position:absolute;inset:0;z-index:4;display:flex;justify-content:center;align-items:flex-end;transform-origin:50% 18.5%;transition:transform .48s cubic-bezier(.22,1,.36,1)}
+#charWrap.zoomed{transform:scale(2.45) translateY(48px)}
+#charSvg{width:100%;height:100%;display:block;pointer-events:none}
+#petStageBtn{position:absolute;bottom:8px;right:72px;width:80px;height:80px;z-index:6;cursor:pointer;display:none;transition:transform .2s,opacity .35s}
+#petStageBtn.hidden-zoom{opacity:0;pointer-events:none}
+#petStageBtn:active{transform:scale(.92)}
+#fxCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
+.bath-bar{position:absolute;bottom:44px;left:50%;transform:translateX(-50%);z-index:10;background:rgba(20,34,52,.9);color:#fff;padding:7px 14px;border-radius:16px;font-size:.73rem;font-weight:700;display:none;align-items:center;gap:10px;border:1px solid rgba(130,215,255,.45)}
+.bath-bar.show{display:flex}
+.bath-done-btn{background:#48b8ff;color:#0b2236;border:none;border-radius:999px;padding:4px 10px;font-weight:800;font-size:.7rem;cursor:pointer}
+.actions-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:9px 10px 11px;border-top:1px solid var(--border)}
+.act-btn{background:var(--panel2);color:var(--text);border:1.5px solid transparent;border-radius:13px;padding:7px 2px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.64rem;font-weight:700;cursor:pointer;transition:all .15s}
+.act-btn .ico{font-size:1.08rem;line-height:1.1}
+.act-btn.active{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.act-btn:active{transform:scale(.93)}
+.modal-backdrop{position:absolute;inset:0;background:rgba(10,8,15,.62);z-index:20;display:none;align-items:flex-end;justify-content:center;backdrop-filter:blur(4px)}
+.modal-backdrop.open{display:flex}
+.sheet{width:100%;max-height:78%;background:var(--panel);border-top:1px solid var(--border);border-radius:22px 22px 0 0;display:flex;flex-direction:column;overflow:hidden;animation:slideUp .22s cubic-bezier(.2,1,.3,1)}
+@keyframes slideUp{from{transform:translateY(36px);opacity:.4}to{transform:translateY(0);opacity:1}}
+.sheet-head{padding:11px 14px 9px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border)}
+.sheet-title{font-weight:800;font-size:.92rem}
+.close-btn{background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:50%;width:28px;height:28px;font-size:.82rem;cursor:pointer}
+.tab-row{display:flex;gap:6px;padding:8px 12px;overflow-x:auto;border-bottom:1px solid var(--border);scrollbar-width:none}
+.tab-row::-webkit-scrollbar{display:none}
+.tab-chip{background:var(--panel2);color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:5px 11px;font-size:.71rem;font-weight:700;white-space:nowrap;cursor:pointer}
+.tab-chip.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.sheet-body{padding:10px 12px 16px;overflow-y:auto;flex:1}
+.item-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.item-card{background:var(--panel2);border:1.5px solid var(--border);border-radius:14px;padding:9px 10px;display:flex;flex-direction:column;gap:4px;cursor:pointer;transition:border-color .15s,transform .12s}
+.item-card:active{transform:scale(.97)}
+.item-card.equipped{border-color:var(--accent);background:var(--accent-soft)}
+.item-card.locked{opacity:.55}
+.item-top{display:flex;justify-content:space-between;align-items:center;gap:5px;font-size:.76rem;font-weight:700}
+.item-sub{font-size:.66rem;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+.swatch{width:14px;height:14px;border-radius:50%;border:1.5px solid rgba(255,255,255,.65);display:inline-block;flex-shrink:0}
+.ev-card{background:var(--panel2);border:1px solid var(--border);border-radius:16px;padding:13px;margin-bottom:10px}
+.ev-tag{font-size:.67rem;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.4px;margin-bottom:5px}
+.ev-text{font-size:.86rem;line-height:1.45;font-weight:600}
+.choice-list{display:flex;flex-direction:column;gap:8px}
+.choice-btn{width:100%;text-align:left;background:var(--panel2);color:var(--text);border:1.5px solid var(--border);border-radius:14px;padding:11px 12px;font-size:.81rem;font-weight:600;line-height:1.35;cursor:pointer}
+.choice-btn:active{border-color:var(--accent);background:var(--accent-soft)}
+.theme-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.theme-btn{padding:11px;border-radius:14px;border:1.5px solid var(--border);background:var(--panel2);color:var(--text);font-weight:700;font-size:.78rem;cursor:pointer;display:flex;align-items:center;gap:8px}
+.toast{position:absolute;top:54px;left:50%;transform:translateX(-50%) translateY(-10px);z-index:30;background:rgba(20,18,28,.93);color:#fff;padding:7px 14px;border-radius:999px;font-size:.74rem;font-weight:700;opacity:0;pointer-events:none;transition:all .24s;white-space:nowrap;border:1px solid rgba(140,185,235,.4)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body data-theme="default">
+<div class="app">
+  <div class="toast" id="toast"></div>
+  <div class="header">
+    <div class="id-block">
+      <div class="id-name"><span>Em Vi - Bông</span><span class="lv-badge" id="lvBadge">Lv.1 Người lạ</span></div>
+      <div class="xp-line"><div class="xp-track"><div class="xp-fill" id="xpFill"></div></div><span id="xpText">0/120 💖</span></div>
+    </div>
+    <div class="top-right">
+      <div class="coin-pill">🪙 <span id="coinText">350</span></div>
+      <button class="sm-btn" id="themeBtn" title="Giao diện">🎨</button>
+      <button class="sm-btn" id="soundBtn" title="Âm thanh">🔊</button>
+    </div>
+  </div>
+  <div class="care-strip">
+    <div class="mini-stat"><div class="mini-stat-top"><span>🍜 No</span><span id="hungerVal">80%</span></div><div class="mini-bar"><div id="hungerBar" style="width:80%;background:#ff9f43"></div></div></div>
+    <div class="mini-stat"><div class="mini-stat-top"><span>💖 Vui</span><span id="moodVal">80%</span></div><div class="mini-bar"><div id="moodBar" style="width:80%;background:#ff6392"></div></div></div>
+    <div class="mini-stat"><div class="mini-stat-top"><span>✨ Sạch</span><span id="hygieneVal">85%</span></div><div class="mini-bar"><div id="hygieneBar" style="width:85%;background:#48c6ff"></div></div></div>
+    <div class="mini-stat"><div class="mini-stat-top"><span>💋 Ngại</span><span id="blushMiniVal">0%</span></div><div class="mini-bar"><div id="blushBar" style="width:0%;background:#ff7aa2"></div></div></div>
+  </div>
+  <div class="stage" id="stage">
+    <svg class="stage-bg-svg" id="bgSvg" viewBox="0 0 360 420" preserveAspectRatio="xMidYMid slice"></svg>
+    <div class="stage-blush-aura" id="blushAura"></div>
+    <div class="speech-box">
+      <div class="speech-bubble" id="speechBubble">Chào cậu... Mình là Vi, ở nhà hay gọi là Bông.</div>
+      <div class="speech-tags">
+        <span class="tag-pill" id="locPill">🏠 Phòng của Bông</span>
+        <span class="tag-pill" id="kissCountPill">💋 0</span>
+        <span class="tag-pill alert" id="moodAlertPill" style="display:none">💢 Đang giận</span>
+      </div>
+    </div>
+    <div class="mode-indicator" id="modeIndicator">✨ Chạm / Xoa hoặc chọn chế độ</div>
+    <div class="stage-tools">
+      <button class="tool-fab" id="zoomToggleBtn">🔍 Cận mặt</button>
+      <button class="tool-fab" id="workBtn">🪙 Kiếm Xu</button>
+    </div>
+    <div class="bath-bar" id="bathBar"><span id="bathProgressText">🫧 Chà bọt: 0%</span><button class="bath-done-btn" id="bathDoneBtn">Xả nước</button></div>
+
+    <!-- APPROVED REDESIGNED MODEL: PETITE CUTE PROPORTIONS (400x580) + FULLER BUST + BLUE-GRAY EYES + BLACK BLUNT BANGS -->
+    <div id="charWrap">
+      <svg id="charSvg" viewBox="0 0 400 580" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff9f6"/><stop offset="68%" stop-color="#fff0e9"/><stop offset="100%" stop-color="#fae2d8"/></linearGradient>
+          <linearGradient id="bangShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f0d0c6"/><stop offset="100%" stop-color="#fff0e9" stop-opacity="0"/></linearGradient>
+          <linearGradient id="scaryFaceGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#171124" stop-opacity=".88"/><stop offset="52%" stop-color="#291e3a" stop-opacity=".64"/><stop offset="86%" stop-color="#3b2c4f" stop-opacity=".22"/><stop offset="100%" stop-color="#3b2c4f" stop-opacity="0"/></linearGradient>
+          <linearGradient id="hairMain" x1=".2" y1="0" x2=".8" y2="1"><stop offset="0%" stop-color="#2b2938"/><stop offset="45%" stop-color="#181722"/><stop offset="100%" stop-color="#0f0e17"/></linearGradient>
+          <linearGradient id="hairBack" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#181621"/><stop offset="70%" stop-color="#14121c"/><stop offset="100%" stop-color="#232033"/></linearGradient>
+          <linearGradient id="irisBlueGray" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1d2c3d"/><stop offset="35%" stop-color="#3e5975"/><stop offset="72%" stop-color="#6e96bd"/><stop offset="100%" stop-color="#b8dcf7"/></linearGradient>
+          <radialGradient id="baseCheek" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ff9ab6" stop-opacity=".32"/><stop offset="65%" stop-color="#ffb8cd" stop-opacity=".12"/><stop offset="100%" stop-color="#ffb8cd" stop-opacity="0"/></radialGradient>
+          <radialGradient id="shyBlush" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ff7ea3" stop-opacity=".56"/><stop offset="55%" stop-color="#ffa3be" stop-opacity=".26"/><stop offset="100%" stop-color="#ffa3be" stop-opacity="0"/></radialGradient>
+          <radialGradient id="earSoft" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ff88aa" stop-opacity=".46"/><stop offset="100%" stop-color="#ff88aa" stop-opacity="0"/></radialGradient>
+          <clipPath id="clipL"><path d="M165 113 C168 100.5,186 100.5,190 113 C188 125.5,168 126,165 113 Z"/></clipPath>
+          <clipPath id="clipR"><path d="M210 113 C214 100.5,232 100.5,235 113 C232 126,212 125.5,210 113 Z"/></clipPath>
+        </defs>
+
+        <ellipse cx="200" cy="552" rx="54" ry="8.5" fill="rgba(75,90,115,.16)"/>
+
+        <!-- BACK LONG WAVY BLACK HAIR -->
+        <g id="backHair">
+          <path d="M146 98 C132 150,124 220,119 294 C115 328,121 356,133 376 C141 362,148 375,162 382 C175 370,186 384,200 382 C214 384,225 370,238 382 C252 375,259 362,267 376 C279 356,285 328,281 294 C276 220,268 150,254 98 C246 50,223 39,200 39 C177 39,154 50,146 98 Z" fill="url(#hairBack)" stroke="#12101a" stroke-width="1.7" stroke-linejoin="round"/>
+          <path d="M137 234 C130 272,140 310,136 350 M263 234 C270 272,260 310,264 350" fill="none" stroke="#333047" stroke-width="2.3" stroke-linecap="round" opacity=".52"/>
+        </g>
+
+        <!-- PETITE CURVACEOUS FULL-BUST BODY (SHORTER CUTE LEGS!) -->
+        <g id="bodyGroup">
+          <!-- Shorter, Cuter Slender Legs (y: 326 -> 522) -->
+          <g id="legs">
+            <path d="M168 326 C165 364,168 398,173 428 C172 456,174 488,177 522 L190 522 C194 488,195 456,193 428 C196 398,197 364,196 328 Z" fill="url(#skin)" stroke="#7d5a62" stroke-width="1.3" stroke-linejoin="round"/>
+            <path d="M232 326 C235 364,232 398,227 428 C228 456,226 488,223 522 L210 522 C206 488,205 456,207 428 C204 398,203 364,204 328 Z" fill="url(#skin)" stroke="#7d5a62" stroke-width="1.3" stroke-linejoin="round"/>
+            <ellipse cx="182" cy="418" rx="6" ry="3.2" fill="#ffb3c9" opacity=".24"/>
+            <ellipse cx="218" cy="418" rx="6" ry="3.2" fill="#ffb3c9" opacity=".24"/>
+            <path d="M179 420 Q182 422 185 420 M215 420 Q218 422 221 420" fill="none" stroke="#dab3a9" stroke-width="1" stroke-linecap="round"/>
+            <!-- Dainty bare feet under shoes -->
+            <path d="M176 520 C174 532,169 542,172 547 C176 551,188 550,191 545 C192 539,191 529,190 520 Z M224 520 C226 532,231 542,228 547 C224 551,212 550,209 545 C208 539,209 529,210 520 Z" fill="url(#skin)" stroke="#7d5a62" stroke-width="1.2"/>
+          </g>
+
+          <!-- Short Neck, Collarbones & Fuller Feminine Torso -->
+          <g id="torsoSkin">
+            <path d="M191 142 L191 160 C180 162,167 166,161 172 C158 190,158 214,166 232 C172 242,175 248,176 254 C166 274,158 294,160 326 L240 326 C242 294,234 274,224 254 C225 248,228 242,234 232 C242 214,242 190,239 172 C233 166,220 162,209 160 L209 142 Z" fill="url(#skin)" stroke="#7d5a62" stroke-width="1.3" stroke-linejoin="round"/>
+            <path d="M191 145 Q200 156 209 145 L209 152 Q200 160 191 152 Z" fill="#e8c2b9" opacity=".68"/>
+            <path d="M178 171 Q188 175 196 172 M222 171 Q212 175 204 172" fill="none" stroke="#e0b9b0" stroke-width="1.15" stroke-linecap="round"/>
+            <path d="M180 194 Q190 202 198 199 M220 194 Q210 202 202 199" fill="none" stroke="#e5bdb4" stroke-width="1.2" stroke-linecap="round" opacity=".65"/>
+            <path d="M200 197 L200 206" stroke="#ddb4aa" stroke-width="1.2" stroke-linecap="round" opacity=".55"/>
+            <path d="M199 252 Q200 255 201 252" fill="none" stroke="#d9b2a8" stroke-width="1.1" stroke-linecap="round"/>
+            <ellipse id="neckBlush" cx="200" cy="157" rx="10" ry="6" fill="url(#shyBlush)" opacity="0"/>
+            <g id="neckKissMarks"></g>
+          </g>
+
+          <!-- Graceful Arms & Hands -->
+          <g id="armsGroup">
+            <path d="M161 174 C147 202,144 234,149 258 C154 275,163 292,172 302 C176 307,182 306,183 300 C183 295,179 289,175 284 C168 275,162 262,161 248 C160 230,164 208,169 190 Z" fill="url(#skin)" stroke="#7d5a62" stroke-width="1.3" stroke-linejoin="round"/>
+            <path d="M239 174 C253 202,256 234,251 258 C246 275,237 292,228 302 C224 307,218 306,217 300 C217 295,221 289,225 284 C232 275,238 262,239 248 C240 230,236 208,231 190 Z" fill="url(#skin)" stroke="#7d5a62" stroke-width="1.3" stroke-linejoin="round"/>
+            <g id="handKissMarks"></g>
+          </g>
+
+          <!-- LIVE CLOTHING LAYERS -->
+          <g id="bottomsLayer"></g>
+          <g id="topsLayer"></g>
+          <g id="dressLayer"></g>
+          <g id="shoesLayer"></g>
+          <g id="neckAccLayer"></g>
+          <g id="clothesKissMarks"></g>
+
+          <!-- WHOLESOME BATH TOWEL & FOAM -->
+          <g id="bathLayer" style="display:none">
+            <path d="M164 196 Q200 205 236 196 L244 344 Q200 356 156 344 Z" fill="#fff" stroke="#b9d8ea" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M164 204 Q200 213 236 204" fill="none" stroke="#dceef8" stroke-width="3"/>
+            <g fill="#fff" stroke="#bfe3f8" stroke-width="1.4" opacity=".92"><circle cx="166" cy="198" r="10"/><circle cx="182" cy="194" r="12"/><circle cx="200" cy="197" r="11"/><circle cx="218" cy="194" r="12"/><circle cx="234" cy="199" r="9"/><circle cx="154" cy="248" r="8"/><circle cx="246" cy="246" r="8"/><circle cx="178" cy="346" r="9"/><circle cx="222" cy="346" r="9"/></g>
+          </g>
+        </g>
+
+        <!-- APPROVED HEAD GROUP -->
+        <g id="headGroup">
+          <path d="M160 112 C152 111,152 127,159 131 C161 132,162 128,162 123 Z M240 112 C248 111,248 127,241 131 C239 132,238 128,238 123 Z" fill="#fff0e9" stroke="#7d5a62" stroke-width="1.25"/>
+          <ellipse id="earBL" cx="157" cy="122" rx="5.5" ry="7" fill="url(#earSoft)" opacity="0"/>
+          <ellipse id="earBR" cx="243" cy="122" rx="5.5" ry="7" fill="url(#earSoft)" opacity="0"/>
+
+          <path id="faceShape" d="M159 96 C159 66,175 54,200 54 C225 54,241 66,241 96 C241 116,238 129,229 138 C220 146,209 150,200 150 C191 150,180 146,171 138 C162 129,159 116,159 96 Z" fill="url(#skin)" stroke="#7d5a62" stroke-width="1.4" stroke-linejoin="round"/>
+          <path d="M160 93 Q200 103 240 93 L240 107 Q200 114 160 107 Z" fill="url(#bangShade)" opacity=".55"/>
+
+          <!-- Makeup Blush & Cheek Decor -->
+          <ellipse id="mkBlushL" cx="174" cy="127.5" rx="12.5" ry="7" fill="url(#baseCheek)"/>
+          <ellipse id="mkBlushR" cx="226" cy="127.5" rx="12.5" ry="7" fill="url(#baseCheek)"/>
+          <g id="mkDecorLayer"></g>
+
+          <!-- Puffed Cheeks Overlay -->
+          <g id="puffMarks" opacity="0">
+            <path d="M165 129 C163 134,167 139,172 138 M235 129 C237 134,233 139,228 138" fill="none" stroke="#e5a3b0" stroke-width="1.35" stroke-linecap="round"/>
+            <ellipse cx="171" cy="131" rx="8" ry="5.5" fill="#ff9ab6" opacity=".32"/><ellipse cx="229" cy="131" rx="8" ry="5.5" fill="#ff9ab6" opacity=".32"/>
+          </g>
+
+          <!-- Soft Natural Shy Blush -->
+          <g id="dynBlush" opacity="0" style="transition:opacity .35s">
+            <ellipse cx="173.5" cy="127.5" rx="15" ry="8.5" fill="url(#shyBlush)"/>
+            <ellipse cx="226.5" cy="127.5" rx="15" ry="8.5" fill="url(#shyBlush)"/>
+            <ellipse cx="200" cy="125.5" rx="28" ry="6.5" fill="url(#shyBlush)" opacity=".3"/>
+            <g id="shyLines" stroke="#ff6e98" stroke-width=".85" stroke-linecap="round" opacity=".5">
+              <line x1="168" y1="129" x2="170.5" y2="125"/><line x1="172" y1="129.5" x2="174.5" y2="125.5"/>
+              <line x1="225.5" y1="129.5" x2="228" y2="125.5"/><line x1="229.5" y1="129" x2="232" y2="125"/>
+            </g>
+          </g>
+
+          <path d="M199.5 125.8 Q200.4 127.4 200.9 127" fill="none" stroke="#cfa49b" stroke-width="1.1" stroke-linecap="round"/>
+          <g id="mkEyeShadow" opacity=".25"><path d="M164 108 Q178 100 191 108 M209 108 Q222 100 236 108" fill="none" stroke="#a6bfd9" stroke-width="2.8" stroke-linecap="round"/></g>
+
+          <!-- BIG ROUND BLUE-GRAY EYES -->
+          <g id="eyes">
+            <g id="eyesOpen">
+              <path d="M165 113 C168 100.5,186 100.5,190 113 C188 125.5,168 126,165 113 Z" fill="#fff"/>
+              <g clip-path="url(#clipL)">
+                <g id="irisL">
+                  <ellipse id="lensL" cx="178" cy="114" rx="8.6" ry="9.4" fill="url(#irisBlueGray)"/>
+                  <ellipse id="pupilL" cx="178" cy="114.6" rx="4.1" ry="4.6" fill="#111a26"/>
+                  <path id="eyeGlowL" d="M172 118.8 Q178 123.5 184 118.8" fill="none" stroke="#d4efff" stroke-width="2.1" stroke-linecap="round" opacity=".9"/>
+                  <g id="eyeShineL"><ellipse cx="174.2" cy="109.8" rx="3" ry="2.8" fill="#fff"/><circle cx="183" cy="118.4" r="1.5" fill="#f5fbff" opacity=".95"/><circle cx="182" cy="110.4" r="1.1" fill="#fff" opacity=".82"/></g>
+                </g>
+                <path d="M163 100 L193 100 L193 108 Q178 105 163 108 Z" fill="#3c495c" opacity=".2"/>
+                <g id="lidL"><rect x="160" y="79" width="36" height="22" fill="#fff0e9"/><path d="M163 101 Q178 98 192 101" fill="none" stroke="#221924" stroke-width="2.5" stroke-linecap="round"/></g>
+              </g>
+              <path d="M163.5 112.5 C168 100.5,186 100.5,191 112.5" fill="none" stroke="#211822" stroke-width="2.65" stroke-linecap="round"/>
+              <path d="M163.5 112.5 L160 110 M166 108 L163 105.5" stroke="#211822" stroke-width="1.35" stroke-linecap="round"/>
+              <path d="M170 123.4 Q178 124.8 186 123.2" fill="none" stroke="#8a7c8c" stroke-width=".95" stroke-linecap="round"/>
+              <path d="M171.5 126.8 Q178 128.2 184.5 126.4" fill="none" stroke="#e2b9b2" stroke-width=".9" stroke-linecap="round" opacity=".68"/>
+
+              <path d="M210 113 C214 100.5,232 100.5,235 113 C232 126,212 125.5,210 113 Z" fill="#fff"/>
+              <g clip-path="url(#clipR)">
+                <g id="irisR">
+                  <ellipse id="lensR" cx="222" cy="114" rx="8.6" ry="9.4" fill="url(#irisBlueGray)"/>
+                  <ellipse id="pupilR" cx="222" cy="114.6" rx="4.1" ry="4.6" fill="#111a26"/>
+                  <path id="eyeGlowR" d="M216 118.8 Q222 123.5 228 118.8" fill="none" stroke="#d4efff" stroke-width="2.1" stroke-linecap="round" opacity=".9"/>
+                  <g id="eyeShineR"><ellipse cx="218.2" cy="109.8" rx="3" ry="2.8" fill="#fff"/><circle cx="227" cy="118.4" r="1.5" fill="#f5fbff" opacity=".95"/><circle cx="226" cy="110.4" r="1.1" fill="#fff" opacity=".82"/></g>
+                </g>
+                <path d="M207 100 L237 100 L237 108 Q222 105 207 108 Z" fill="#3c495c" opacity=".2"/>
+                <g id="lidR"><rect x="204" y="79" width="36" height="22" fill="#fff0e9"/><path d="M208 101 Q222 98 237 101" fill="none" stroke="#221924" stroke-width="2.5" stroke-linecap="round"/></g>
+              </g>
+              <path d="M209 112.5 C214 100.5,232 100.5,236.5 112.5" fill="none" stroke="#211822" stroke-width="2.65" stroke-linecap="round"/>
+              <path d="M236.5 112.5 L240 110 M234 108 L237 105.5" stroke="#211822" stroke-width="1.35" stroke-linecap="round"/>
+              <path d="M214 123.2 Q222 124.8 230 123.4" fill="none" stroke="#8a7c8c" stroke-width=".95" stroke-linecap="round"/>
+              <path d="M215.5 126.4 Q222 128.2 228.5 126.8" fill="none" stroke="#e2b9b2" stroke-width=".9" stroke-linecap="round" opacity=".68"/>
+            </g>
+            <g id="eyesHappy" style="display:none" fill="none" stroke="#26171c" stroke-width="2.4" stroke-linecap="round"><path d="M165 115 Q178 106 190 115 M210 115 Q222 106 235 115"/></g>
+            <g id="eyesBlink" style="display:none" fill="none" stroke="#26171c" stroke-width="2.2" stroke-linecap="round"><path d="M165 114.5 Q178 119.5 190 114.5 M210 114.5 Q222 119.5 235 114.5"/></g>
+            <g id="eyesSquint" style="display:none" fill="none" stroke="#26171c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M168 109.5 L186 114.8 L168 119.8 M232 109.5 L214 114.8 L232 119.8"/></g>
+            <g id="tears" opacity="0">
+              <ellipse cx="174" cy="123" rx="5.5" ry="2.3" fill="#daf3ff" opacity=".9"/><ellipse cx="226" cy="123" rx="5.5" ry="2.3" fill="#daf3ff" opacity=".9"/>
+              <path id="tearL" d="M171 125 C171 125,174 131,174 133.5 A3 3 0 1 1 168 133.5 C168 131,171 125,171 125 Z" fill="#9de0ff"/>
+              <path id="tearR" d="M229 125 C229 125,232 131,232 133.5 A3 3 0 1 1 226 133.5 C226 131,229 125,229 125 Z" fill="#9de0ff"/>
+            </g>
+          </g>
+
+          <!-- TEARDROP BEAUTY MARK -->
+          <circle cx="232.5" cy="125" r="1.2" fill="#523735"/>
+
+          <!-- SCARY DARK FACE OVERLAY (Jealous & Furious!) -->
+          <path id="scaryShadow" d="M159 94 C159 66,175 54,200 54 C225 54,241 66,241 94 L240 125 Q200 133 160 125 Z" fill="url(#scaryFaceGrad)" opacity="0" style="transition:opacity .3s"/>
+          <g id="scaryLines" stroke="#1b1229" stroke-width="1.2" opacity="0" style="transition:opacity .3s">
+            <line x1="168" y1="98" x2="168" y2="114"/><line x1="175" y1="99" x2="175" y2="111"/>
+            <line x1="194" y1="100" x2="194" y2="118"/><line x1="200" y1="99" x2="200" y2="120"/><line x1="206" y1="100" x2="206" y2="117"/>
+            <line x1="225" y1="99" x2="225" y2="111"/><line x1="232" y1="98" x2="232" y2="114"/>
+          </g>
+          <!-- Furious anger vein mark -->
+          <g id="angerVein" opacity="0" stroke="#e62958" stroke-width="1.8" fill="none" stroke-linecap="round">
+            <path d="M227 89 Q230 92 227 95 M235 89 Q232 92 235 95 M228 87 Q231 90 234 87 M228 97 Q231 94 234 97"/>
+          </g>
+
+          <path id="browL" d="M168 97.5 Q178 94.8 188 97.4" fill="none" stroke="#2d2630" stroke-width="1.5" stroke-linecap="round"/>
+          <path id="browR" d="M212 97.4 Q222 94.8 232 97.5" fill="none" stroke="#2d2630" stroke-width="1.5" stroke-linecap="round"/>
+
+          <g id="mouthG">
+            <path id="lipBase" d="M194 136.2 Q197.2 134.8 200 135.8 Q202.8 134.8 206 136.2 Q200 141.8 194 136.2 Z" fill="#ff84a4" opacity=".46"/>
+            <path id="mouthFill" d="" fill="#ff809e" opacity="0"/>
+            <path id="mouthLine" d="M194.5 136.2 Q200 139.8 205.5 136.2" fill="none" stroke="#a65263" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path id="poutUnder" d="M197 140.8 Q200 142.2 203 140.8" fill="none" stroke="#c98994" stroke-width="1.2" stroke-linecap="round" opacity="0"/>
+            <ellipse id="lipShine" cx="200" cy="138.8" rx="2.4" ry=".8" fill="#fff" opacity=".72"/>
+          </g>
+          <g id="headKissMarks"></g>
+
+          <!-- SILKY BLACK BLUNT BANGS -->
+          <g id="frontHair">
+            <path d="M149 102 C147 61,169 40,200 40 C231 40,253 61,251 102 C253 134,251 178,241 220 C236 200,236 170,237 141 C238 122,240 104,237 94 C219 90,181 90,163 94 C160 104,162 122,163 141 C164 170,164 200,159 220 C149 178,147 134,149 102 Z" fill="url(#hairMain)" stroke="#12101a" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M160 98 C165 101,172 101.5,178.5 100.5 C179.5 93,180.5 88,181.5 85 C182 89,182.5 94,183 100.8 C190.5 102,198 102,204 101.2 C205 93,206 88,206.5 85 C207 89,207.5 94,208 101 C215 101.8,221.5 101.5,226.5 100 C227.5 94,228 89,228.5 87 C229 90,229.5 95,230.5 99.5 C234.5 99,237.5 98,240 96.5 C240 71,223 55,200 55 C177 55,160 71,160 98 Z" fill="url(#hairMain)" stroke="#12101a" stroke-width="1.3" stroke-linejoin="round"/>
+            <path d="M161 112 C159 130,164 146,170 153 M239 112 C241 130,236 146,230 153" fill="none" stroke="#191722" stroke-width="1.9" stroke-linecap="round"/>
+            <path d="M166 78 C176 71,187 70,197 74 M204 74 C214 70,224 71,234 78" fill="none" stroke="#474561" stroke-width="3.2" stroke-linecap="round" opacity=".76"/>
+            <path d="M174 77 Q182 73 190 75 M210 75 Q218 73 226 77" fill="none" stroke="#757396" stroke-width="1.3" stroke-linecap="round" opacity=".68"/>
+          </g>
+          <g id="headAccLayer"></g>
+        </g>
+      </svg>
+    </div>
+
+    <div id="petStageBtn" title="Xoa thú cưng"><svg id="petSvg" viewBox="0 0 100 100"></svg></div>
+    <canvas id="fxCanvas"></canvas>
+  </div>
+
+  <div class="actions-grid">
+    <button class="act-btn" data-act="kiss" id="btnKiss"><span class="ico">💋</span>Hôn</button>
+    <button class="act-btn" data-act="pet" id="btnPet"><span class="ico">✋</span>Xoa</button>
+    <button class="act-btn" data-act="chat"><span class="ico">💬</span>Nói chuyện</button>
+    <button class="act-btn" data-act="event"><span class="ico">✨</span>Sự kiện</button>
+    <button class="act-btn" data-act="food"><span class="ico">🧋</span>Cho ăn</button>
+    <button class="act-btn" data-act="closet"><span class="ico">👗</span>Tủ đồ</button>
+    <button class="act-btn" data-act="makeup"><span class="ico">💄</span>Trang điểm</button>
+    <button class="act-btn" data-act="bath" id="btnBath"><span class="ico">🛁</span>Đi tắm</button>
+    <button class="act-btn" data-act="map"><span class="ico">🗺️</span>Đi chơi</button>
+    <button class="act-btn" data-act="petmenu"><span class="ico">🐾</span>Thú cưng</button>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="sheet">
+      <div class="sheet-head"><div class="sheet-title" id="sheetTitle">Menu</div><button class="close-btn" id="closeModalBtn">✕</button></div>
+      <div class="tab-row" id="sheetTabs" style="display:none"></div>
+      <div class="sheet-body" id="sheetBody"></div>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script>
+if(typeof GAME_DATA==="undefined"){
+  document.getElementById("speechBubble").textContent="⚠️ Thiếu file data.js! Hãy tạo thêm file data.js cùng thư mục trên GitHub nhé!";
+}else{
+const {LEVELS,FOOD_CATS,FOODS,WARDROBE,MAKEUP,PETS,PET_SHOP,LOCATIONS,MOVIE_GENRES,CHATS,EVENTS}=GAME_DATA;
+const $=id=>document.getElementById(id);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{const r=a.slice();for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r};
+
+/* =================== STATE & SAVE =================== */
+const DEFAULT_STATE={
+  xp:0,lv:1,coins:450,hunger:80,mood:80,hygiene:85,blush:0,kisses:0,
+  moodState:"normal", // normal | puff | pout | jealous | furious | cry
+  coaxNeed:0,
+  loc:"home",theme:"default",sound:true,
+  owned:["d0","d1","d2","t1","b1","s0","s1","a0","a1","ml1","mb1","me1","mn1"],
+  eq:{mode:"dress",dress:"d0",top:"t1",bottom:"b1",shoes:"s0",acc:"a1"},
+  mk:{lip:"ml1",blush:"mb1",eye:"me1",lens:"mn1"},
+  petUnlocked:false,petsOwned:[],activePet:null,petHunger:80,petHappy:85,
+  seenChats:[],seenEvents:[]
+};
+let state=JSON.parse(JSON.stringify(DEFAULT_STATE));
+try{
+  const sv=localStorage.getItem("emvi_bong_v2");
+  if(sv)state=Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)),JSON.parse(sv));
+}catch(_){}
+const saveState=()=>{try{localStorage.setItem("emvi_bong_v2",JSON.stringify(state))}catch(_){}};
+const lvObj=()=>LEVELS[Math.min(9,state.lv-1)];
+const fmt=s=>{const L=lvObj();return s.replace(/\{you\}/g,L.you).replace(/\{me\}/g,L.me)};
+
+const RT={
+  actMode:"view",zoomed:false,exprMode:"normal",exprTimer:0,earFlare:0,
+  headA:0,headVA:0,headX:0,headVX:0,headY:0,headVY:0,hairA:0,hairVA:0,tremble:0,
+  lid:0,tLid:0,gazeX:0,tGazeX:0,gazeTimer:0,blinkN:2.5,blinkP:0,
+  combo:0,lastTap:0,holding:false,holdStart:0,holdPt:null,holdAcc:0,
+  rubDist:0,lastRub:null,bathProg:0,passiveT:0,badTouchCount:0
+};
+
+/* =================== AUDIO: SOFT KISS + CUTE FEMALE VOICE =================== */
+let actx=null;
+function ensureAudio(){
+  if(!state.sound)return null;
+  try{if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume();return actx}catch(_){return null}
+}
+function playKissAudio(deep=false){
+  const ctx=ensureAudio();if(!ctx)return;
+  const now=ctx.currentTime,dur=deep?.065:.045;
+  const buf=ctx.createBuffer(1,Math.floor(ctx.sampleRate*dur),ctx.sampleRate);
+  const d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.sin((i/d.length)*Math.PI);
+  const n=ctx.createBufferSource();n.buffer=buf;
+  const bp=ctx.createBiquadFilter();bp.type="bandpass";bp.Q.value=2.4;
+  bp.frequency.setValueAtTime(2400,now);bp.frequency.exponentialRampToValueAtTime(760,now+dur);
+  const ng=ctx.createGain();ng.gain.setValueAtTime(.001,now);ng.gain.linearRampToValueAtTime(deep?.15:.11,now+.012);ng.gain.exponentialRampToValueAtTime(.001,now+dur);
+  n.connect(bp);bp.connect(ng);ng.connect(ctx.destination);n.start(now);
+  const o=ctx.createOscillator();o.type="sine";
+  o.frequency.setValueAtTime(420,now+.005);o.frequency.exponentialRampToValueAtTime(deep?860:730,now+.028);o.frequency.exponentialRampToValueAtTime(280,now+.085);
+  const og=ctx.createGain();og.gain.setValueAtTime(.001,now);og.gain.linearRampToValueAtTime(.08,now+.02);og.gain.exponentialRampToValueAtTime(.001,now+.09);
+  o.connect(og);og.connect(ctx.destination);o.start(now);o.stop(now+.095);
+}
+function playFormant(ctx,t,p){
+  const o1=ctx.createOscillator();o1.type="sawtooth";const o2=ctx.createOscillator();o2.type="triangle";
+  [o1,o2].forEach(o=>{o.frequency.setValueAtTime(p.f0[0],t);o.frequency.linearRampToValueAtTime(p.f0[1],t+p.d*.45);o.frequency.exponentialRampToValueAtTime(p.f0[2],t+p.d)});
+  const sg=ctx.createGain();sg.gain.setValueAtTime(.001,t);sg.gain.linearRampToValueAtTime(.062,t+p.d*.22);sg.gain.exponentialRampToValueAtTime(.001,t+p.d);
+  const mx=ctx.createGain();mx.gain.value=.42;o1.connect(mx);o2.connect(sg);mx.connect(sg);
+  [p.f1,p.f2,p.f3].forEach((fr,i)=>{const f=ctx.createBiquadFilter();f.type="bandpass";f.frequency.value=fr;f.Q.value=i===0?5:i===1?7:9;const g=ctx.createGain();g.gain.value=i===0?1:i===1?.62:.24;sg.connect(f);f.connect(g);g.connect(ctx.destination)});
+  const bl=Math.floor(ctx.sampleRate*p.d),bb=ctx.createBuffer(1,bl,ctx.sampleRate),bd=bb.getChannelData(0);
+  for(let i=0;i<bl;i++)bd[i]=(Math.random()*2-1)*Math.sin((i/bl)*Math.PI);
+  const bn=ctx.createBufferSource();bn.buffer=bb;const bf=ctx.createBiquadFilter();bf.type="bandpass";bf.frequency.value=2600;bf.Q.value=1.8;
+  const bg=ctx.createGain();bg.gain.value=p.b;bn.connect(bf);bf.connect(bg);bg.connect(ctx.destination);
+  o1.start(t);o2.start(t);bn.start(t);o1.stop(t+p.d+.02);o2.stop(t+p.d+.02);
+}
+function playCuteVoice(k="ah"){
+  const ctx=ensureAudio();if(!ctx)return;
+  const t=ctx.currentTime+.04;
+  if(k==="giggle"){playFormant(ctx,t,{f0:[445,515,470],f1:720,f2:1750,f3:3000,d:.12,b:.05});playFormant(ctx,t+.13,{f0:[470,540,485],f1:740,f2:1820,f3:3050,d:.14,b:.05});return}
+  const map={ah:{f0:[410,455,365],f1:820,f2:1450,f3:2900,d:.23,b:.055},hm:{f0:[375,425,385],f1:390,f2:1080,f3:2650,d:.24,b:.035},hu:{f0:[365,420,495],f1:440,f2:1320,f3:2800,d:.18,b:.04},ho:{f0:[395,485,440],f1:620,f2:1120,f3:2800,d:.16,b:.05},sniff:{f0:[430,360,310],f1:520,f2:1180,f3:2600,d:.25,b:.05},eat:{f0:[390,460,430],f1:680,f2:1350,f3:2750,d:.18,b:.03}};
+  playFormant(ctx,t,map[k]||map.ah);
+}
+
+/* =================== 100% FIXED WARDROBE & MAKEUP RENDERER (400x580) =================== */
+const stage=$("stage"),charWrap=$("charWrap"),charSvg=$("charSvg"),fxCanvas=$("fxCanvas"),fctx=fxCanvas.getContext("2d");
+
+function renderLocationBg(){
+  const loc=LOCATIONS.find(x=>x.id===state.loc)||LOCATIONS[0];
+  stage.style.background=`linear-gradient(180deg,${loc.bg[0]} 0%,${loc.bg[1]} 58%,${loc.bg[2]} 100%)`;
+  $("locPill").textContent=`${loc.ico} ${loc.name}`;
+  let s=`<circle cx="58" cy="86" r="28" fill="rgba(255,255,255,.32)"/><circle cx="308" cy="112" r="22" fill="rgba(255,255,255,.26)"/>`;
+  if(loc.id==="home")s=`<rect x="26" y="42" width="110" height="122" rx="12" fill="rgba(255,255,255,.48)" stroke="rgba(130,165,205,.35)" stroke-width="2"/><line x1="81" y1="42" x2="81" y2="164" stroke="rgba(130,165,205,.35)" stroke-width="2"/><line x1="26" y1="103" x2="136" y2="103" stroke="rgba(130,165,205,.35)" stroke-width="2"/>`;
+  else if(loc.id==="aquarium")s=`<circle cx="72" cy="110" r="18" fill="rgba(130,220,255,.16)"/><circle cx="290" cy="145" r="26" fill="rgba(130,220,255,.14)"/><path d="M18 82 Q180 20 342 82" fill="none" stroke="rgba(160,235,255,.22)" stroke-width="3"/>`;
+  else if(loc.id==="cinema")s=`<rect x="35" y="25" width="290" height="110" rx="8" fill="rgba(255,245,220,.08)" stroke="rgba(255,255,255,.12)"/>`;
+  else if(loc.id==="nightmkt")s=`<circle cx="60" cy="65" r="14" fill="#ff6b6b" opacity=".6"/><circle cx="140" cy="52" r="12" fill="#ffd966" opacity=".6"/><circle cx="220" cy="52" r="12" fill="#ff85b0" opacity=".6"/><circle cx="300" cy="65" r="14" fill="#ffd966" opacity=".6"/>`;
+  else if(loc.id==="westlake"||loc.id==="beach")s=`<circle cx="180" cy="180" r="42" fill="rgba(255,235,170,.65)"/><rect x="0" y="286" width="360" height="134" fill="rgba(255,255,255,.18)"/>`;
+  $("bgSvg").innerHTML=s;
+}
+
+function renderCharacterVisuals(){
+  const bathing=RT.actMode==="bath";
+  $("bathLayer").style.display=bathing?"block":"none";
+  ["dressLayer","topsLayer","bottomsLayer","shoesLayer"].forEach(id=>$(id).style.display=bathing?"none":"block");
+
+  // 1. DRESS OR SEPARATES (Exact 400x580 Curvaceous Coordinates!)
+  let dH="",tH="",bH="";
+  if(state.eq.mode==="dress"){
+    const d=WARDROBE.dress.find(x=>x.id===state.eq.dress)||WARDROBE.dress[0];
+    const c1=d.c1,c2=d.c2;
+    if(d.sty==="offsh_plaid"){
+      // APPROVED DEFAULT #1: TRỄ VAI ĐEN + VÁY XẾP LY CARO!
+      dH=`<path d="M150 186 Q175 196 200 192 Q225 196 250 186 L252 204 C244 206,240 210,236 226 C230 238,225 246,224 256 Q200 262 176 256 C175 246,170 238,164 226 C160 210,156 206,148 204 Z" fill="${c1}" stroke="#0d0c12" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M167 224 Q183 235 198 225 M233 224 Q217 235 202 225" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M174 252 L226 252 L252 346 Q200 358 148 346 Z" fill="${c2}" stroke="#1b1c24" stroke-width="1.45"/>
+        <path d="M182 254 L168 348 M194 254 L189 351 M206 254 L211 351 M218 254 L232 348" stroke="rgba(255,255,255,.2)" stroke-width="1.3"/>
+        <path d="M166 286 L234 286 M158 320 L242 320" stroke="rgba(255,255,255,.14)" stroke-width="1.2"/>
+        <rect x="174" y="250" width="52" height="5" rx="2" fill="#181720"/><rect x="196" y="249" width="8" height="7" rx="1.5" fill="#d9e0ec"/>`;
+    }else if(d.sty==="uniform"){
+      dH=`<path d="M162 170 Q180 176 200 198 Q220 176 238 170 L246 208 L234 210 C235 224,230 238,224 254 L176 254 C170 238,165 224,166 210 L154 208 Z" fill="${c1}" stroke="#6c758a" stroke-width="1.35" stroke-linejoin="round"/>
+        <path d="M180 166 L192 190 L172 184 Z M220 166 L208 190 L228 184 Z" fill="#f5f8fc" stroke="#6c758a" stroke-width="1.15"/>
+        <path d="M168 224 Q183 235 198 224 M232 224 Q217 235 202 224" fill="none" stroke="#dce2ee" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M174 252 L226 252 L252 346 Q200 358 148 346 Z" fill="${c2}" stroke="#12141c" stroke-width="1.45"/>
+        <path d="M182 254 L168 348 M194 254 L189 351 M206 254 L211 351 M218 254 L232 348" stroke="rgba(255,255,255,.18)" stroke-width="1.3"/>`;
+    }else if(d.sty==="cardiset"){
+      dH=`<path d="M174 171 L176 196 Q200 202 224 196 L226 171 L222 171 L220 193 Q200 199 180 193 L178 171 Z" fill="#fff" stroke="#b8c3d4" stroke-width="1"/>
+        <path d="M172 195 Q200 203 228 195 L224 256 L176 256 Z" fill="#fff" stroke="#b8c3d4" stroke-width="1.2"/>
+        <path d="M174 224 Q186 234 198 224 M226 224 Q214 234 202 224" fill="none" stroke="#e1e8f2" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M161 170 L176 172 L179 264 L158 262 L147 260 L152 204 Z M239 170 L224 172 L221 264 L242 262 L253 260 L248 204 Z" fill="${c1}" stroke="#445c78" stroke-width="1.35" stroke-linejoin="round"/>
+        <path d="M174 254 L226 254 L244 344 Q200 352 156 344 Z" fill="${c2}" stroke="#355070" stroke-width="1.45"/>
+        <line x1="200" y1="254" x2="200" y2="346" stroke="rgba(0,0,0,.22)" stroke-width="1.3"/>`;
+    }else if(d.sty==="knit"||d.sty==="slim"){
+      dH=`<path d="M162 170 Q180 180 200 186 Q220 180 238 170 C248 188,254 226,251 260 L238 260 L234 218 C234 234,226 244,224 256 C236 280,242 316,236 364 Q200 374 164 364 C158 316,164 280,176 256 C174 244,166 234,166 218 L162 260 L149 260 C146 226,152 188,162 170 Z" fill="${c1}" stroke="#594a44" stroke-width="1.45" stroke-linejoin="round"/>
+        <path d="M168 224 Q184 236 199 225 M232 224 Q216 236 201 225" fill="none" stroke="${c2}" stroke-width="2" stroke-linecap="round"/>`;
+    }else if(d.sty==="overall"){
+      dH=`<path d="M162 170 Q200 179 238 170 L246 206 L233 209 L225 252 L175 252 L167 209 L154 206 Z" fill="${c2}" stroke="#7e8494" stroke-width="1.35"/>
+        <path d="M174 171 L181 171 L181 196 Q200 204 219 196 L219 171 L226 171 L228 200 C234 218,232 234,225 250 L248 348 Q200 360 152 348 L175 250 C168 234,166 218,172 200 Z" fill="${c1}" stroke="#191a24" stroke-width="1.45" stroke-linejoin="round"/>
+        <path d="M172 226 Q186 236 199 226 M228 226 Q214 236 201 226" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1.6" stroke-linecap="round"/>`;
+    }else if(d.sty==="cropjean"){
+      dH=`<path d="M162 170 Q200 183 238 170 L245 204 L233 207 C235 220,231 232,225 240 Q200 245 175 240 C169 232,165 220,167 207 L155 204 Z" fill="${c1}" stroke="#8c96a8" stroke-width="1.35" stroke-linejoin="round"/>
+        <path d="M168 222 Q184 234 199 223 M232 222 Q216 234 201 223" fill="none" stroke="#dce3f0" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M174 260 L226 260 C238 292,243 336,242 406 L236 524 L205 524 L201 344 L199 344 L195 524 L164 524 L158 406 C157 336,162 292,174 260 Z" fill="${c2}" stroke="#426287" stroke-width="1.5" stroke-linejoin="round"/>
+        <line x1="173" y1="268" x2="227" y2="268" stroke="#4a6c94" stroke-width="1.4"/><line x1="200" y1="260" x2="200" y2="298" stroke="#4a6c94" stroke-width="1.3"/>`;
+    }else if(d.sty==="long"||d.sty==="aodai"||d.sty==="bridal"||d.sty==="kimono"||d.sty==="hanbok"){
+      const hem=d.sty==="aodai"?445:472,sp=d.sty==="bridal"||d.sty==="hanbok"?272:254;
+      dH=`<path d="M162 170 Q200 182 238 170 L225 248 L${sp} ${hem} Q200 ${hem+18} ${400-sp} ${hem} L175 248 Z" fill="${c1}" stroke="#594550" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M160 172 L144 234 L164 236 L172 184 Z M240 172 L256 234 L236 236 L228 184 Z" fill="${c1}" stroke="#594550" stroke-width="1.35"/>
+        <path d="M168 222 Q184 234 199 223 M232 222 Q216 234 201 223" fill="none" stroke="rgba(0,0,0,.1)" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M174 246 Q200 255 226 246 L227 257 Q200 266 173 257 Z" fill="${c2}" stroke="#594550" stroke-width="1.1"/>
+        ${d.sty==="bridal"?`<path d="M148 430 Q200 448 252 430 M134 456 Q200 476 266 456" fill="none" stroke="${c2}" stroke-width="3" opacity=".8"/>`:""}`;
+    }else if(d.sty==="maid"||d.sty==="lace"){
+      dH=`<path d="M163 170 Q200 182 237 170 L225 248 L258 352 Q200 366 142 352 L175 248 Z" fill="${c1}" stroke="#2b2430" stroke-width="1.5"/>
+        <path d="M162 172 C145 182,143 206,158 214 L170 206 L172 178 Z M238 172 C255 182,257 206,242 214 L230 206 L228 178 Z" fill="${c1}" stroke="#2b2430" stroke-width="1.35"/>
+        <path d="M180 186 L220 186 L216 248 L234 344 Q200 354 166 344 L184 248 Z" fill="${c2}" stroke="#8c7d88" stroke-width="1.1" opacity=".95"/>
+        <path d="M142 352 Q200 366 258 352" fill="none" stroke="${c2}" stroke-width="4.5" stroke-dasharray="5 3"/>`;
+    }else{
+      // flare, puff, baby, sailor
+      dH=`<path d="M163 170 Q200 182 237 170 L225 248 L256 354 Q200 368 144 354 L175 248 Z" fill="${c1}" stroke="#5a4552" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M162 172 C145 182,143 206,158 214 L170 206 L172 178 Z M238 172 C255 182,257 206,242 214 L230 206 L228 178 Z" fill="${c1}" stroke="#5a4552" stroke-width="1.35"/>
+        <path d="M169 224 Q184 235 199 224 M231 224 Q216 235 201 224" fill="none" stroke="rgba(0,0,0,.1)" stroke-width="1.7" stroke-linecap="round"/>
+        <path d="M174 246 Q200 254 226 246 L227 254 Q200 262 173 254 Z" fill="${c2}"/>`;
+    }
+  }else{
+    // SEPARATE TOP + BOTTOM (Works cleanly for ALL 22 Tops x 22 Bottoms!)
+    const t=WARDROBE.top.find(x=>x.id===state.eq.top)||WARDROBE.top[0];
+    const b=WARDROBE.bottom.find(x=>x.id===state.eq.bottom)||WARDROBE.bottom[0];
+    if(b.sty==="pants"){
+      bH=`<path d="M174 252 L226 252 C238 286,243 332,242 406 L235 524 L205 524 L201 340 L199 340 L195 524 L165 524 L158 406 C157 332,162 286,174 252 Z" fill="${b.c1}" stroke="#383442" stroke-width="1.5" stroke-linejoin="round"/>
+        <line x1="173" y1="260" x2="227" y2="260" stroke="${b.c2}" stroke-width="1.8"/>`;
+    }else if(b.sty==="shorts"){
+      bH=`<path d="M174 252 L226 252 C238 282,240 310,235 332 L205 332 L200 312 L195 332 L165 332 C160 310,162 282,174 252 Z" fill="${b.c1}" stroke="#383442" stroke-width="1.5"/>`;
+    }else if(b.sty==="midi"){
+      bH=`<path d="M174 252 L226 252 L258 432 Q200 446 142 432 Z" fill="${b.c1}" stroke="#443844" stroke-width="1.5"/>
+        <path d="M146 422 Q200 436 254 422" fill="none" stroke="${b.c2}" stroke-width="2.5"/>`;
+    }else{
+      const w=b.sty==="askirt"?244:252;
+      bH=`<path d="M174 252 L226 252 L${w} 348 Q200 360 ${400-w} 348 Z" fill="${b.c1}" stroke="#3c3340" stroke-width="1.5"/>
+        ${b.sty==="pleat"?`<path d="M182 254 L168 350 M194 254 L189 353 M206 254 L211 353 M218 254 L232 350" stroke="${b.c2}" stroke-width="1.3" opacity=".5"/>`:""}
+        ${b.sty==="ruffle"?`<path d="M158 320 Q200 330 242 320 M148 348 Q200 360 252 348" fill="none" stroke="${b.c2}" stroke-width="2.6"/>`:""}`;
+    }
+    const botY=t.sty==="crop"?238:t.sty==="hoodie"?272:256;
+    const topY=t.sty==="offsh"?186:170;
+    const slvLong=(t.sty==="sweater"||t.sty==="hoodie"||t.sty==="cardi");
+    const slv=slvLong
+      ?`<path d="M162 172 L145 270 L163 272 L171 190 Z M238 172 L255 270 L237 272 L229 190 Z" fill="${t.c1}" stroke="#483b44" stroke-width="1.4"/>`
+      :`<path d="M162 ${topY} L148 208 L166 211 L171 182 Z M238 ${topY} L252 208 L234 211 L229 182 Z" fill="${t.c1}" stroke="#483b44" stroke-width="1.4"/>`;
+    tH=`<path d="M162 ${topY} Q200 ${topY+11} 238 ${topY} C239 208,236 226,226 ${botY} Q200 ${botY+6} 174 ${botY} C164 226,161 208,162 ${topY} Z" fill="${t.c1}" stroke="#483b44" stroke-width="1.45" stroke-linejoin="round"/>${slv}
+      <path d="M168 224 Q184 235 199 224 M232 224 Q216 235 201 224" fill="none" stroke="rgba(0,0,0,.13)" stroke-width="1.7" stroke-linecap="round"/>
+      ${t.sty==="cardi"||t.sty==="vest"?`<path d="M186 174 L200 250 L214 174 Z" fill="${t.c2}"/>`:""}
+      ${t.sty==="blouse"?`<path d="M182 170 Q200 189 218 170" fill="none" stroke="${t.c2}" stroke-width="2.6"/>`:""}
+      ${t.sty==="hoodie"?`<path d="M184 170 Q200 185 216 170" fill="none" stroke="${t.c2}" stroke-width="2.4"/><path d="M192 178 L191 202 M208 178 L209 202" stroke="${t.c2}" stroke-width="1.5"/>`:""}`;
+  }
+  $("dressLayer").innerHTML=dH;$("bottomsLayer").innerHTML=bH;$("topsLayer").innerHTML=tH;
+
+  // 2. SHOES (Calibrated cleanly to shorter legs y: 440 -> 552!)
+  const sh=WARDROBE.shoes.find(x=>x.id===state.eq.shoes)||WARDROBE.shoes[0];
+  let shH="";
+  if(sh.sty==="tallboot"){
+    shH=`<path d="M172 444 L194 444 L191 548 Q180 554 169 547 Z M206 444 L228 444 L231 547 Q220 554 209 548 Z" fill="${sh.c1}" stroke="#262028" stroke-width="1.4"/><path d="M172 450 L194 450 M206 450 L228 450" stroke="${sh.c2}" stroke-width="3.2"/>`;
+  }else if(sh.sty==="sockboot"){
+    shH=`<path d="M173 456 Q182 460 193 456 L190 524 L176 524 Z M207 456 Q218 460 227 456 L224 524 L210 524 Z" fill="${sh.c2}" opacity=".9"/>
+      <path d="M172 508 L192 508 L191 549 Q180 554 169 547 Z M208 508 L228 508 L231 547 Q220 554 209 549 Z" fill="${sh.c1}" stroke="#0f0e14" stroke-width="1.3"/>`;
+  }else if(sh.sty==="boot"){
+    shH=`<path d="M173 498 L192 498 L191 549 Q180 554 169 547 Z M208 498 L227 498 L231 547 Q220 554 209 549 Z" fill="${sh.c1}" stroke="#241f26" stroke-width="1.35"/>`;
+  }else if(sh.sty==="mary"||sh.sty==="ballet"){
+    shH=`<path d="M172 452 Q182 457 193 452 L190 526 L176 526 Z M207 452 Q218 457 228 452 L224 526 L210 526 Z" fill="${sh.c2}" stroke="#b8c0cf" stroke-width="1"/>
+      <path d="M174 522 Q182 529 191 522 C193 534,193 544,190 549 C185 553,171 552,169 546 C167 540,171 530,174 522 Z M226 522 Q218 529 209 522 C207 534,207 544,210 549 C215 553,229 552,231 546 C233 540,229 530,226 522 Z" fill="${sh.c1}" stroke="#1a161c" stroke-width="1.3"/>`;
+  }else{
+    shH=`<path d="M173 522 Q182 528 191 522 L192 549 Q180 554 168 547 Z M227 522 Q218 528 209 522 L208 549 Q220 554 232 547 Z" fill="${sh.c1}" stroke="#332b34" stroke-width="1.35"/>
+      <path d="M169 546 Q180 551 192 546 M208 546 Q220 551 231 546" stroke="${sh.c2}" stroke-width="2.8" stroke-linecap="round"/>`;
+  }
+  $("shoesLayer").innerHTML=shH;
+
+  // 3. ACCESSORIES (Exact 400x580 Head/Neck Alignment!)
+  const acc=WARDROBE.acc.find(x=>x.id===state.eq.acc)||WARDROBE.acc[0];
+  let hA="",nA="";
+  if(acc.sty==="clip")hA=`<g transform="translate(230,74) rotate(14)"><rect x="-8" y="-1.8" width="16" height="3.6" rx="1.8" fill="${acc.c1}" stroke="#8592a6" stroke-width=".8"/><circle cx="-3.5" cy="0" r="2.2" fill="#fff"/><circle cx="3.5" cy="0" r="2.2" fill="#fff"/></g>`;
+  else if(acc.sty==="bow")hA=`<g transform="translate(160,69) rotate(-20)"><path d="M0 0 L-12 -7 L-10 7 Z M0 0 L12 -7 L10 7 Z" fill="${acc.c1}" stroke="#593040" stroke-width="1.1"/><circle r="3.2" fill="${acc.c2}"/></g>`;
+  else if(acc.sty==="catear")hA=`<path d="M164 54 L158 26 L184 44 Z M236 54 L242 26 L216 44 Z" fill="${acc.c1}" stroke="#121016" stroke-width="1.5" stroke-linejoin="round"/><path d="M167 49 L164 34 L178 44 Z M233 49 L236 34 L222 44 Z" fill="${acc.c2}"/>`;
+  else if(acc.sty==="bunny")hA=`<ellipse cx="176" cy="26" rx="8" ry="23" transform="rotate(-12 176 26)" fill="${acc.c1}" stroke="#887a82" stroke-width="1.4"/><ellipse cx="176" cy="27" rx="4" ry="15" transform="rotate(-12 176 27)" fill="${acc.c2}"/><ellipse cx="224" cy="26" rx="8" ry="23" transform="rotate(12 224 26)" fill="${acc.c1}" stroke="#887a82" stroke-width="1.4"/><ellipse cx="224" cy="27" rx="4" ry="15" transform="rotate(12 224 27)" fill="${acc.c2}"/>`;
+  else if(acc.sty==="glasses"||acc.sty==="sunglass")hA=`<circle cx="178" cy="114" r="13" fill="${acc.sty==="sunglass"?acc.c1:"rgba(230,248,255,.2)"}" opacity="${acc.sty==="sunglass"?.82:1}" stroke="${acc.c1}" stroke-width="1.8"/><circle cx="222" cy="114" r="13" fill="${acc.sty==="sunglass"?acc.c1:"rgba(230,248,255,.2)"}" opacity="${acc.sty==="sunglass"?.82:1}" stroke="${acc.c1}" stroke-width="1.8"/><line x1="191" y1="114" x2="209" y2="114" stroke="${acc.c1}" stroke-width="1.8"/>`;
+  else if(acc.sty==="beret")hA=`<path d="M155 58 C153 34,212 24,244 48 C250 56,236 64,204 60 C178 58,158 62,155 58 Z" fill="${acc.c1}" stroke="#4a1622" stroke-width="1.5"/>`;
+  else if(acc.sty==="sunhat")hA=`<ellipse cx="200" cy="52" rx="62" ry="12" fill="${acc.c1}" stroke="#8c7248" stroke-width="1.4"/><path d="M164 52 C166 28,234 28,236 52 Z" fill="${acc.c1}" stroke="#8c7248" stroke-width="1.4"/><path d="M165 49 Q200 54 235 49" fill="none" stroke="${acc.c2}" stroke-width="3.5"/>`;
+  else if(acc.sty==="flower")hA=`<g transform="translate(234,72)"><circle cx="0" cy="-6" r="5" fill="${acc.c1}"/><circle cx="6" cy="0" r="5" fill="${acc.c1}"/><circle cx="0" cy="6" r="5" fill="${acc.c1}"/><circle cx="-6" cy="0" r="5" fill="${acc.c1}"/><circle r="3.2" fill="#fff3b0"/></g>`;
+  else if(acc.sty==="headphone")hA=`<path d="M152 114 C148 48,252 48,248 114" fill="none" stroke="${acc.c1}" stroke-width="5.5" stroke-linecap="round"/><rect x="145" y="104" width="12" height="25" rx="6" fill="${acc.c1}"/><rect x="243" y="104" width="12" height="25" rx="6" fill="${acc.c1}"/>`;
+  else if(acc.sty==="bearclip")hA=`<g transform="translate(162,70)"><circle cx="-5" cy="-5" r="3.5" fill="${acc.c1}"/><circle cx="5" cy="-5" r="3.5" fill="${acc.c1}"/><circle r="6.5" fill="${acc.c1}"/><circle cy="1.5" r="2.8" fill="${acc.c2}"/></g>`;
+  else if(acc.sty==="antler")hA=`<path d="M172 48 L160 24 M166 36 L154 31 M228 48 L240 24 M234 36 L246 31" stroke="${acc.c1}" stroke-width="3.2" stroke-linecap="round"/><circle cx="172" cy="48" r="4" fill="${acc.c2}"/><circle cx="228" cy="48" r="4" fill="${acc.c2}"/>`;
+  else if(acc.sty==="tiara")hA=`<path d="M174 50 L182 34 L191 45 L200 28 L209 45 L218 34 L226 50 Z" fill="${acc.c1}" stroke="#b88c28" stroke-width="1.3" stroke-linejoin="round"/><circle cx="200" cy="40" r="2.5" fill="#6e96bd"/>`;
+  else if(acc.sty==="veil")hA=`<path d="M168 50 Q200 38 232 50 L264 236 Q200 254 136 236 Z" fill="rgba(255,255,255,.46)" stroke="rgba(220,235,255,.8)" stroke-width="1.5"/><path d="M174 50 Q200 41 226 50" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`;
+  else if(acc.sty==="necklace")nA=`<path d="M185 162 Q200 175 215 162" fill="none" stroke="${acc.c1}" stroke-width="3.2" stroke-dasharray="3 2" stroke-linecap="round"/>`;
+  else if(acc.sty==="heartneck")nA=`<path d="M184 160 Q200 177 216 160" fill="none" stroke="${acc.c1}" stroke-width="1.5"/><circle cx="200" cy="173" r="3.5" fill="${acc.c2}"/>`;
+  else if(acc.sty==="choker")nA=`<rect x="189" y="151" width="22" height="5" rx="2" fill="${acc.c1}"/><circle cx="200" cy="156" r="2.4" fill="${acc.c2}"/>`;
+  else if(acc.sty==="scarf")nA=`<path d="M176 154 Q200 166 224 154 L228 175 Q200 186 172 175 Z" fill="${acc.c1}" stroke="#8c7866" stroke-width="1.3"/><path d="M208 171 L224 222 L206 224 L198 175 Z" fill="${acc.c2}" stroke="#8c7866" stroke-width="1.2"/>`;
+  $("headAccLayer").innerHTML=hA;$("neckAccLayer").innerHTML=nA;
+
+  // 4. MAKEUP
+  const lip=MAKEUP.lip.find(x=>x[0]===state.mk.lip)||MAKEUP.lip[0];
+  $("lipBase").setAttribute("fill",lip[3]);$("lipBase").setAttribute("opacity",lip[4]);
+  const bl=MAKEUP.blush.find(x=>x[0]===state.mk.blush)||MAKEUP.blush[0];
+  $("mkBlushL").setAttribute("opacity",bl[4]);$("mkBlushR").setAttribute("opacity",bl[4]);
+  let dec="";
+  if(bl[5]==="freckle")dec=`<g fill="#b57463" opacity=".5"><circle cx="171" cy="127" r=".9"/><circle cx="176" cy="129" r=".8"/><circle cx="229" cy="127" r=".9"/><circle cx="224" cy="129" r=".8"/></g>`;
+  else if(bl[5]==="heart")dec=`<text x="170" y="131" font-size="6.5" fill="#ff5e8e">♥</text><text x="223" y="131" font-size="6.5" fill="#ff5e8e">♥</text>`;
+  else if(bl[5]==="star")dec=`<text x="169" y="131" font-size="7" fill="#ffd452">✦</text><text x="223" y="131" font-size="7" fill="#ffd452">✦</text>`;
+  $("mkDecorLayer").innerHTML=dec;
+  const ey=MAKEUP.eye.find(x=>x[0]===state.mk.eye)||MAKEUP.eye[0];
+  $("mkEyeShadow").setAttribute("opacity",ey[4]);$("mkEyeShadow").querySelectorAll("path").forEach(p=>p.setAttribute("stroke",ey[3]));
+  const ln=MAKEUP.lens.find(x=>x[0]===state.mk.lens)||MAKEUP.lens[0];
+  $("lensL").setAttribute("fill",ln[3]);$("lensR").setAttribute("fill",ln[3]);
+}
+
+function renderPetVisual(){
+  const btn=$("petStageBtn");
+  if(!state.activePet){btn.style.display="none";return}
+  const pet=PETS.find(x=>x.id===state.activePet);
+  if(!pet){btn.style.display="none";return}
+  btn.style.display="block";btn.classList.toggle("hidden-zoom",RT.zoomed);
+  const ears=pet.type==="cat"
+    ?`<path d="M26 42 L22 18 L44 30 Z M74 42 L78 18 L56 30 Z" fill="${pet.c1}" stroke="#2e2428" stroke-width="2.5" stroke-linejoin="round"/><path d="M29 38 L27 25 L39 32 Z M71 38 L73 25 L61 32 Z" fill="#ffb8cc"/>`
+    :`<ellipse cx="22" cy="44" rx="10" ry="18" transform="rotate(14 22 44)" fill="${pet.c1}" stroke="#2e2428" stroke-width="2.5"/><ellipse cx="78" cy="44" rx="10" ry="18" transform="rotate(-14 78 44)" fill="${pet.c1}" stroke="#2e2428" stroke-width="2.5"/>`;
+  $("petSvg").innerHTML=`<ellipse cx="50" cy="89" rx="26" ry="6" fill="rgba(0,0,0,.15)"/><path d="M72 78 Q92 66 86 48" fill="none" stroke="${pet.c1}" stroke-width="7" stroke-linecap="round"/><ellipse cx="50" cy="72" rx="22" ry="18" fill="${pet.c1}" stroke="#2e2428" stroke-width="2.5"/><ellipse cx="50" cy="75" rx="12" ry="11" fill="${pet.c2}" opacity=".85"/>${ears}<circle cx="50" cy="45" r="24" fill="${pet.c1}" stroke="#2e2428" stroke-width="2.5"/><ellipse cx="50" cy="52" rx="13" ry="9" fill="${pet.c2}" opacity=".75"/><circle cx="40" cy="43" r="4.2" fill="${pet.eye}"/><circle cx="38.8" cy="41.6" r="1.4" fill="#fff"/><circle cx="60" cy="43" r="4.2" fill="${pet.eye}"/><circle cx="58.8" cy="41.6" r="1.4" fill="#fff"/><ellipse cx="33" cy="50" rx="4" ry="2.2" fill="#ff8eb2" opacity=".6"/><ellipse cx="67" cy="50" rx="4" ry="2.2" fill="#ff8eb2" opacity=".6"/><polygon points="47,49 53,49 50,52" fill="#ff6b8b"/><path d="M44 54 Q47 58 50 54 Q53 58 56 54" fill="none" stroke="#36262a" stroke-width="2" stroke-linecap="round"/>`;
+}
+
+/* =================== 100% iOS-SAFARI-SAFE TOUCH HITBOXES (NO getScreenCTM BUG!) =================== */
+function clientToViewBox(cx,cy){
+  const r=charSvg.getBoundingClientRect();
+  const vbW=400,vbH=580;
+  const sc=Math.min(r.width/vbW,r.height/vbH);
+  const offX=r.left+(r.width-vbW*sc)/2;
+  const offY=r.top+(r.height-vbH*sc)/2;
+  return{x:(cx-offX)/sc,y:(cy-offY)/sc};
+}
+function detectZone(cx,cy){
+  const p=clientToViewBox(cx,cy);
+  const {x,y}=p;
+  if(x>=185&&x<=215&&y>=129&&y<=147)return{z:"lips",g:$("headKissMarks"),pt:p,side:0};
+  if(((x>=158&&x<=192)||(x>=208&&x<=242))&&y>=99&&y<=127)return{z:"eye",g:$("headKissMarks"),pt:p,side:x<200?-1:1};
+  if(((x>=144&&x<=162)||(x>=238&&x<=256))&&y>=108&&y<=136)return{z:"ear",g:$("headKissMarks"),pt:p,side:x<200?-1:1};
+  if(x>=144&&x<=256&&y>=36&&y<=86)return{z:"head",g:$("headKissMarks"),pt:p,side:x<200?-1:1};
+  if(x>=156&&x<=244&&y>86&&y<=101)return{z:"forehead",g:$("headKissMarks"),pt:p,side:x<200?-1:1};
+  if(x>=154&&x<=246&&y>101&&y<=153)return{z:"cheek",g:$("headKissMarks"),pt:p,side:x<200?-1:1};
+  if(x>=176&&x<=224&&y>148&&y<=176)return{z:"neck",g:$("neckKissMarks"),pt:p,side:x<200?-1:1};
+  if(((x>=138&&x<=186)||(x>=214&&x<=262))&&y>=220&&y<=315)return{z:"hand",g:$("handKissMarks"),pt:p,side:x<200?-1:1};
+  if(x>=134&&x<=266&&y>=174&&y<=548)return{z:"clothes",g:$("clothesKissMarks"),pt:p,side:x<200?-1:1};
+  return{z:"miss",g:null,pt:p,side:x<200?-1:1};
+}
+
+function stampKissMark(g,x,y){
+  if(!g)return;
+  const el=document.createElementNS("http://www.w3.org/2000/svg","g");
+  const rot=(Math.random()*30-15).toFixed(1);
+  el.setAttribute("transform",`translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${rot}) scale(.52)`);
+  el.style.opacity=".82";el.style.transition="opacity 1.6s";
+  el.innerHTML=`<path d="M-8 -1 Q-4 -6 0 -2 Q4 -6 8 -1 Q3 1 0 0 Q-3 1 -8 -1 Z" fill="#ff3b72"/><path d="M-7 1 Q0 7 7 1 Q2 2 0 2 Q-2 2 -7 1 Z" fill="#e62458"/>`;
+  g.appendChild(el);
+  while(g.children.length>7)g.firstChild.remove();
+  setTimeout(()=>{el.style.opacity="0"},7000);setTimeout(()=>{el.remove()},8700);
+}
+
+/* =================== UI, MOODS & 11 EXPRESSIONS =================== */
+let toastT=null;
+function toast(msg){const el=$("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove("show"),2200)}
+function say(msg){const el=$("speechBubble");el.textContent=fmt(msg);el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop")}
+
+function addXP(a){
+  state.xp=Math.max(0,state.xp+a);
+  let nl=1;for(const L of LEVELS)if(state.xp>=L.need)nl=L.lv;
+  if(nl>state.lv){
+    state.lv=nl;const bonus=nl*80;state.coins+=bonus;
+    toast(`🎉 Lên Lv.${nl}: ${lvObj().name}! +${bonus} 🪙`);playCuteVoice("giggle");
+    for(let i=0;i<14;i++)spawnFX(stage.clientWidth*(.2+Math.random()*.6),stage.clientHeight*(.2+Math.random()*.5),"heart");
+    if(nl===2&&!state.petUnlocked)setTimeout(()=>toast("🐾 Đã mở khóa Sự kiện gặp Thú cưng!"),2300);
+  }
+  updateHUD();saveState();
+}
+
+// Mood flags: 0=normal, 1=puff/pout(dỗi nhẹ im lặng), 2=cry(khóc), 3=happy, 4=jealous(ghen tối mặt), 5=furious(giận dữ đáng sợ)
+function setMoodState(flag){
+  if(flag===1){state.moodState=Math.random()<.5?"puff":"pout";state.coaxNeed=3;playCuteVoice("hu")}
+  else if(flag===2){state.moodState="cry";state.coaxNeed=4;playCuteVoice("sniff")}
+  else if(flag===4){state.moodState="jealous";state.coaxNeed=4;playCuteVoice("ho")}
+  else if(flag===5){state.moodState="furious";state.coaxNeed=5;playCuteVoice("ho")}
+  else if(flag===3){state.moodState="normal";state.coaxNeed=0;RT.exprMode="happy";RT.exprTimer=1.6;playCuteVoice("giggle")}
+  updateHUD();saveState();
+}
+
+function coaxProgress(pts,reason){
+  if(state.moodState==="normal")return false;
+  state.coaxNeed=Math.max(0,state.coaxNeed-pts);
+  if(state.coaxNeed<=0){
+    const was=state.moodState;state.moodState="normal";RT.badTouchCount=0;
+    state.mood=Math.min(100,state.mood+22);RT.exprMode="happy";RT.exprTimer=1.8;playCuteVoice("giggle");
+    say(was==="cry"?"Hức... cảm ơn {you} đã dỗ {me}, đừng làm {me} khóc nữa nha...":(was==="jealous"||was==="furious")?`...Lần này nể tình ${reason} nên {me} tạm tha đấy. Không có lần sau đâu.`:`Thôi được rồi, nể tình ${reason} nên {me} hết dỗi nhé~`);
+    toast("💖 Bông đã nguôi giận rồi!");updateHUD();saveState();return true;
+  }
+  say(state.moodState==="cry"?"Hức... {me} vẫn còn hơi tủi thân một chút...":(state.moodState==="jealous"||state.moodState==="furious")?"...Đừng tưởng dỗ một câu là xong chuyện.":"...Hứ.");
+  updateHUD();saveState();return true;
+}
+
+const NORMAL_FACE="M159 96 C159 66,175 54,200 54 C225 54,241 66,241 96 C241 116,238 129,229 138 C220 146,209 150,200 150 C191 150,180 146,171 138 C162 129,159 116,159 96 Z";
+const PUFF_FACE  ="M159 96 C159 66,175 54,200 54 C225 54,241 66,241 96 C242 117,243 132,233 141 C223 149,210 151,200 151 C190 151,177 149,167 141 C157 132,158 117,159 96 Z";
+
+function updateFaceVisuals(){
+  const m=RT.exprTimer>0?RT.exprMode:(state.moodState!=="normal"?state.moodState:"normal");
+  const isScary=(m==="jealous"||m==="furious");
+  stage.classList.toggle("scary-bg",isScary);
+  $("speechBubble").classList.toggle("scary",isScary);
+  $("scaryShadow").setAttribute("opacity",isScary?"1":"0");
+  $("scaryLines").setAttribute("opacity",isScary?".7":"0");
+  $("angerVein").setAttribute("opacity",m==="furious"?"1":"0");
+  $("eyeShineL").setAttribute("opacity",isScary?"0":"1");$("eyeShineR").setAttribute("opacity",isScary?"0":"1");
+  $("eyeGlowL").setAttribute("opacity",isScary?".18":".9");$("eyeGlowR").setAttribute("opacity",isScary?".18":".9");
+  $("pupilL").setAttribute("rx",isScary?"1.9":"4.1");$("pupilL").setAttribute("ry",isScary?"2.1":"4.6");
+  $("pupilR").setAttribute("rx",isScary?"1.9":"4.1");$("pupilR").setAttribute("ry",isScary?"2.1":"4.6");
+
+  // Puffed cheeks
+  $("faceShape").setAttribute("d",m==="puff"?PUFF_FACE:NORMAL_FACE);
+  $("puffMarks").setAttribute("opacity",m==="puff"?"1":"0");
+
+  // Soft natural pastel blush (max 0.78, NEVER harsh red!)
+  const n=Math.min(1,state.blush/100);
+  const blushOp=isScary?0:Math.min(.78,n*.78+(m==="lightKiss"?.25:0)+(m==="poutLip"||m==="puff"?.22:0));
+  $("dynBlush").setAttribute("opacity",blushOp.toFixed(2));
+  $("shyLines").setAttribute("opacity",(blushOp>.45&&!isScary)?.5:0);
+  $("earBL").setAttribute("opacity",Math.min(.72,blushOp*.68+RT.earFlare*.55).toFixed(2));
+  $("earBR").setAttribute("opacity",Math.min(.72,blushOp*.68+RT.earFlare*.55).toFixed(2));
+  $("neckBlush").setAttribute("opacity",(blushOp*.4).toFixed(2));
+  $("blushAura").style.opacity=isScary?"0":(blushOp*.75).toFixed(2);
+  $("tears").setAttribute("opacity",m==="cry"?"1":"0");
+  $("mouthFill").setAttribute("opacity","0");$("poutUnder").setAttribute("opacity","0");
+  $("lipShine").setAttribute("opacity",isScary?".18":".72");
+
+  if(m==="jealous"){
+    RT.tGazeX=0;RT.tLid=0;
+    $("browL").setAttribute("d","M168 95 Q179 98.5 189 101.5");$("browR").setAttribute("d","M211 101.5 Q221 98.5 232 95");
+    $("mouthLine").setAttribute("d","M194 138.4 Q200 137.6 206 138.4");
+  }else if(m==="furious"){
+    RT.tGazeX=0;RT.tLid=0;
+    $("browL").setAttribute("d","M166 93 Q179 99 190 103.5");$("browR").setAttribute("d","M210 103.5 Q221 99 234 93");
+    $("mouthFill").setAttribute("d","M193 139.5 Q200 135.5 207 139.5 Q200 141.5 193 139.5 Z");$("mouthFill").setAttribute("opacity",".65");
+    $("mouthLine").setAttribute("d","M193 139.5 Q200 135.5 207 139.5 Q200 141.5 193 139.5 Z");
+  }else if(m==="cry"){
+    RT.tLid=.14;$("browL").setAttribute("d","M168 100.5 Q178 96.8 188 94.4");$("browR").setAttribute("d","M212 94.4 Q222 96.8 232 100.5");
+    $("mouthLine").setAttribute("d","M194.2 138.5 Q197.2 135.8 200 138 Q202.8 135.8 205.8 138.5");
+  }else if(m==="poutLip"){
+    RT.tGazeX=-1.8;RT.tLid=.16;
+    $("browL").setAttribute("d","M168 96.5 Q178 97.5 188 99.2");$("browR").setAttribute("d","M212 99.2 Q222 97.5 232 96.5");
+    $("mouthLine").setAttribute("d","M195.8 137.4 Q200 135.2 204.2 137.4");$("poutUnder").setAttribute("opacity",".9");
+  }else if(m==="puff"){
+    RT.tGazeX=2.6;RT.tLid=.14;
+    $("browL").setAttribute("d","M168 95.5 Q178 98 188 100");$("browR").setAttribute("d","M212 100 Q222 98 232 95.5");
+    $("mouthLine").setAttribute("d","M197 137.4 Q198.5 136 200 137.4 Q201.5 136 203 137.4");
+  }else if(m==="pout"){
+    RT.tGazeX=3.6;RT.tLid=.2;
+    $("browL").setAttribute("d","M168 95.5 Q178 98 188 100");$("browR").setAttribute("d","M212 100 Q222 98 232 95.5");
+    $("mouthLine").setAttribute("d","M195.8 138.2 Q200 135.5 204.2 138.2");
+  }else if(m==="lightKiss"){
+    RT.tLid=.52;$("browL").setAttribute("d","M168 99 Q178 96 188 97.4");$("browR").setAttribute("d","M212 97.4 Q222 96 232 99");
+    $("mouthFill").setAttribute("d","M196.8 136.8 Q200 135 203.2 136.8 Q200 140 196.8 136.8 Z");$("mouthFill").setAttribute("opacity",".7");
+    $("mouthLine").setAttribute("d","M196.5 136.8 Q200 135 203.5 136.8 Q200 140 196.5 136.8 Z");
+  }else if(m==="squint"){
+    RT.tLid=0;$("browL").setAttribute("d","M168 100 Q178 96.2 188 97.5");$("browR").setAttribute("d","M212 97.5 Q222 96.2 232 100");
+    $("mouthLine").setAttribute("d","M194.8 137.8 Q197.5 135.2 200 137.2 Q202.5 135.2 205.2 137.8");
+  }else if(m==="happy"){
+    RT.tLid=0;$("browL").setAttribute("d","M168 96 Q178 93 188 96");$("browR").setAttribute("d","M212 96 Q222 93 232 96");
+    $("mouthFill").setAttribute("d","M193.8 135.8 Q200 142.5 206.2 135.8 Q200 137 193.8 135.8 Z");$("mouthFill").setAttribute("opacity",".82");
+    $("mouthLine").setAttribute("d","M193.8 135.8 Q200 142.5 206.2 135.8");
+  }else{
+    RT.tLid=state.blush>70?.12:0;
+    $("browL").setAttribute("d","M168 97.5 Q178 94.8 188 97.4");$("browR").setAttribute("d","M212 97.4 Q222 94.8 232 97.5");
+    $("mouthLine").setAttribute("d",state.blush>55?"M196 137.2 Q200 139 204 137.2":"M194.5 136.2 Q200 139.8 205.5 136.2");
+  }
+}
+
+function updateHUD(){
+  const L=lvObj(),next=LEVELS[state.lv]||null;
+  $("lvBadge").textContent=`Lv.${L.lv} ${L.name}`;
+  if(next){$("xpFill").style.width=Math.min(100,Math.max(0,((state.xp-L.need)/(next.need-L.need))*100))+"%";$("xpText").textContent=`${state.xp}/${next.need} 💖`}
+  else{$("xpFill").style.width="100%";$("xpText").textContent="MAX 💖"}
+  $("coinText").textContent=state.coins;
+  $("hungerVal").textContent=Math.round(state.hunger)+"%";$("hungerBar").style.width=state.hunger+"%";
+  $("moodVal").textContent=Math.round(state.mood)+"%";$("moodBar").style.width=state.mood+"%";
+  $("hygieneVal").textContent=Math.round(state.hygiene)+"%";$("hygieneBar").style.width=state.hygiene+"%";
+  $("blushMiniVal").textContent=Math.round(state.blush)+"%";$("blushBar").style.width=state.blush+"%";
+  $("kissCountPill").textContent=`💋 ${state.kisses}`;
+  const al=$("moodAlertPill"),ms=state.moodState;
+  if(ms==="normal")al.style.display="none";
+  else{
+    al.style.display="inline-block";
+    al.textContent=ms==="cry"?"😢 Đang khóc mếu (hãy dỗ!)":ms==="jealous"?"🖤 Đang ghen tối mặt!":ms==="furious"?"😡 Đang cực kỳ giận!":ms==="puff"?"😤 Đang phồng má dỗi nhẹ":"💢 Đang giận im lặng";
+  }
+  $("soundBtn").textContent=state.sound?"🔊":"🔇";
+  document.body.setAttribute("data-theme",state.theme);
+  updateFaceVisuals();
+}
+
+function setZoom(on){
+  RT.zoomed=on;charWrap.classList.toggle("zoomed",on);
+  $("zoomToggleBtn").textContent=on?"🔍 Toàn thân":"🔍 Cận mặt";
+  if(state.activePet)$("petStageBtn").classList.toggle("hidden-zoom",on);
+}
+function setActionMode(m){
+  RT.actMode=m;
+  $("btnKiss").classList.toggle("active",m==="kiss");
+  $("btnPet").classList.toggle("active",m==="pet");
+  $("btnBath").classList.toggle("active",m==="bath");
+  $("bathBar").classList.toggle("show",m==="bath");
+  if(m==="kiss"){setZoom(true);$("modeIndicator").textContent="💋 Chạm / Giữ để Hôn (môi, má, tai, cổ, mắt...)"}
+  else if(m==="pet"){setZoom(true);$("modeIndicator").textContent="✋ Chạm hoặc Di tay Xoa (đầu, má, cổ, tay...)"}
+  else if(m==="bath"){setZoom(false);RT.bathProg=0;$("bathProgressText").textContent="🫧 Chà bọt: 0%";$("modeIndicator").textContent="🛁 Đang tắm bọt thơm";say("Nước ấm quá~ {you} chà bọt nhẹ tay thôi nha!")}
+  else{setZoom(false);$("modeIndicator").textContent="✨ Toàn thân (Chạm hoặc Xoa trực tiếp đều được!)"}
+  renderCharacterVisuals();
+}
+
+/* =================== TOUCH: KISS, PET/RUB & BATH =================== */
+const KISS_LINES={
+  reject:["Ơ kìa, {you} làm gì thế?! Tụi mình chưa thân đến mức đó đâu!","Này, đừng tự tiện hôn {me} chứ! {me} giận thật đấy!","Dừng lại ngay! Đừng có sỗ sàng với {me} như vậy!"],
+  cheek:{mid:["Ưm... tự dưng hôn má {me} làm tim đập nhanh quá...","Hở? Má {me} mềm lắm sao mà {you} hôn hoài thế~","Này~ {you} làm má {me} nóng hết lên rồi..."],high:["Hihi hôn má bên kia nữa đi cho đều nha {you}~","Ưm~ thơm quá, {me} thích được {you} hôn má lắm!","Chụt một cái là {me} hết mệt luôn á~"]},
+  lips:{mid:["Á... môi... {you} đột ngột quá làm {me} đơ luôn rồi...","Ưm~ mới chạm môi thôi mà tim {me} đập loạn xạ nè..."],high:["Ưm... ha~ {you} hôn nhẹ thôi, tim {me} đập nhanh quá...","Hôn nữa đi {you}... môi {you} ngọt lắm~","Á... {you} nghiện hôn môi {me} rồi đúng không~"]},
+  ear:{mid:["Á—nhột tai {me} quá!! Đừng phả hơi vào tai mà~","Hở?! Tai {me} nhạy cảm lắm đó {you} ơi!"],high:["Ưm~ nhột chết đi được, tai {me} nóng bừng rồi kìa!","Ha~ đừng hôn vành tai nữa mà, {me} run hết cả người..."]},
+  neck:{mid:["Á!! Nhột cổ {me} quá đi, {you} cố tình chọc đúng không?!","Ưm... đừng hôn cổ mà, nhột lắm đó~"],high:["Ha~ đừng để lại dấu trên cổ {me} nha {you} ơi~","Ưm... nhột quá nhưng mà... ấm thích lắm..."]},
+  forehead:{low:["Hử? {you} hôn trán {me} như dỗ em bé thế...","Ơ... cảm giác ấm áp ghê, làm {me} hơi ngại đó."],high:["Hôn trán là cưng {me} nhất đúng không {you}~","Ưm~ thích nhất cảm giác được {you} hôn lên trán luôn!"]},
+  eye:{low:["Ơ kìa, hôn lên mắt nhột lông mi {me} lắm~","Nhắm mắt lại rồi nè, đừng trêu {me} nữa nha~"],high:["Ưm~ sao lại hôn đúng nốt ruồi lệ của {me} thế, ngại quá!","Hôn lên mắt dịu dàng thế này {me} tan chảy mất thôi~"]},
+  head:{low:["Hử? Tóc {me} thơm mùi đào lắm đúng không?","Hôn lên mái ngố là rối tóc {me} mất đó nha~"],high:["Hihi hôn lên tóc {me} như cục bông nhỏ ấy nhỉ~","Tóc {me} thơm hương hoa nhài dành riêng cho {you} đó!"]},
+  hand:{low:["Ơ... hôn tay {me} như công chúa trong truyện vậy!","Ngại quá, sao lại hôn tay {me} thế~"],high:["Hihi lịch lãm quá đi, {me} là công chúa của riêng {you} nhé!","Tay {me} ấm hẳn lên luôn khi được {you} hôn đó~"]},
+  clothes:{low:["Hở? Hôn vào áo {me} làm gì thế, mắt mũi để đâu vậy?!","Này, dính dấu lên váy xinh của {me} bây giờ!"],high:["Hihi sao lại dụi mặt hôn áo {me} thế, làm nũng hả {you}~","Áo {me} thơm mùi đào lắm đúng không~"]}
+};
+const PET_LINES={
+  head:["Hì hì... {you} xoa đầu {me} dễ chịu quá đi~","Ưm~ cảm giác như mèo con được vuốt lông ấy!","Xoa nhẹ thôi kẻo rối mái ngố của {me} nha~","Thích được {you} xoa đầu nhất luôn!"],
+  cheek:["Má bánh bao của {me} mềm lắm đúng không {you}~","Ưm... tay {you} ấm quá, áp lên má thích ghê!","Đừng có véo má {me} phồng lên nha~","Hì hì xoa má nhẹ thế này buồn ngủ mất thôi..."],
+  forehead:["Hử? {you} đang đo xem {me} có sốt không đấy à?","Trán {me} mịn lắm đúng không~"],
+  ear:["Ưm... đừng nghịch tai {me} mà, nóng hết vành tai rồi!","Á nhột tai quá đi {you} ơi~"],
+  neck:["Áaaa nhột cổ {me} quá!! Hihi đừng cù lét cổ mà!!","Hihi nhột chết đi được!! {you} cố tình chọc cổ {me} đúng không?!","Ưm~ cổ {me} nhạy cảm lắm đó, rùng cả mình nè!"],
+  eye:["Ơ kìa, che mắt {me} làm gì thế, chơi ú òa à?","Nhẹ tay thôi kẻo lem phấn mắt xinh của {me} nha~"],
+  hand:["Tay {you} ấm sực luôn... nắm thêm một lát nha.","Hì hì tay {me} nhỏ xíu nằm gọn trong tay {you} nè~"],
+  clothes:["Hử? {you} đang phủi bụi trên đồ cho {me} à?","Bộ này mặc tôn dáng lắm đúng không {you}~"]
+};
+
+function handleKiss(cx,cy,isHold=false){
+  const hit=detectZone(cx,cy),r=stage.getBoundingClientRect(),fx=cx-r.left,fy=cy-r.top;
+  if(hit.z==="miss"){say("Hử? {you} hôn trượt ra ngoài rồi kìa~");playCuteVoice("hu");return}
+  const reqMap={clothes:1,head:3,hand:3,forehead:4,eye:4,cheek:5,ear:6,neck:6,lips:6};
+  const req=reqMap[hit.z]||5;
+  if(state.lv<req){
+    RT.badTouchCount++;playCuteVoice("ho");
+    RT.headVA+=(hit.side||1)*3.6;state.mood=Math.max(0,state.mood-10);addXP(-10);
+    if(RT.badTouchCount>=3){
+      setMoodState(5); // FURIOUS SCARY FACE if you keep forcing kisses!
+      say("Đã bảo dừng lại rồi mà còn cố tình?! Đừng đụng vào người {me} nữa!!");
+      toast("😡 Bông nổi giận thật sự rồi!");
+    }else{
+      RT.exprMode="poutLip";RT.exprTimer=1.3;
+      say(pick(KISS_LINES.reject)+` (Cần Lv.${req})`);
+      toast(`💔 Chưa đủ thân! Cần Lv.${req}`);
+    }
+    return;
+  }
+  RT.badTouchCount=0;state.kisses++;
+  const now=performance.now();RT.combo=(now-RT.lastTap<750)?RT.combo+1:1;RT.lastTap=now;
+  playKissAudio(isHold||hit.z==="lips");
+  if(hit.z==="ear"||hit.z==="neck")playCuteVoice(Math.random()<.55?"ah":"giggle");
+  else if(hit.z==="lips")playCuteVoice(isHold||RT.combo>=3?"ah":"hm");
+  else playCuteVoice(Math.random()<.5?"hm":"ho");
+
+  if(isHold||RT.combo>=3||hit.z==="ear"||hit.z==="neck"){RT.exprMode="squint";RT.exprTimer=.5;if(hit.z==="ear"||hit.z==="neck")RT.earFlare=1}
+  else{RT.exprMode="lightKiss";RT.exprTimer=.75}
+
+  const bm={lips:11,ear:10,neck:10,cheek:6.5,eye:5.5,forehead:4,hand:4.5,head:3,clothes:2};
+  state.blush=Math.min(100,state.blush+(bm[hit.z]||5)+(isHold?5:0));
+  state.mood=Math.min(100,state.mood+4);
+  if(hit.z!=="head"&&hit.z!=="eye")stampKissMark(hit.g,hit.pt.x,hit.pt.y);
+  const dir=hit.side===0?(Math.random()<.5?1:-1):-hit.side;
+  RT.headVA+=dir*(hit.z==="ear"||hit.z==="neck"?4.6:2.2);RT.headVX+=dir*1.8;RT.hairVA-=dir*2.2;
+  RT.tremble=state.blush>=70?.8:.25;RT.tGazeX=state.blush>=45?dir*2.2:0;RT.gazeTimer=1.4;
+  for(let i=0;i<(hit.z==="lips"||isHold?7:4);i++)spawnFX(fx+(Math.random()*24-12),fy+(Math.random()*18-9),"heart");
+  state.coins+=isHold?12:6;addXP(hit.z==="lips"?10:(hit.z==="ear"||hit.z==="neck"?8:5));
+  if(state.moodState!=="normal"&&coaxProgress(hit.z==="lips"?2:1,"nụ hôn ngọt ngào"))return;
+  const pl=KISS_LINES[hit.z]||KISS_LINES.cheek;
+  say(state.lv>=7?(pl.high?pick(pl.high):pick(pl.mid||pl.low)):(pl.mid?pick(pl.mid):pick(pl.low||pl.high)));
+}
+
+function handlePet(cx,cy,isRub=false){
+  const hit=detectZone(cx,cy),r=stage.getBoundingClientRect(),fx=cx-r.left,fy=cy-r.top;
+  if(hit.z==="miss")return;
+  if(hit.z==="neck"){playCuteVoice("giggle");RT.exprMode="squint";RT.exprTimer=.65;RT.earFlare=.9;RT.headVA+=(hit.side||1)*4.2;RT.tremble=.75;state.blush=Math.min(100,state.blush+5)}
+  else if(hit.z==="ear"){playCuteVoice("ah");RT.exprMode="lightKiss";RT.exprTimer=.6;RT.earFlare=1;RT.headVA+=(hit.side||1)*3;state.blush=Math.min(100,state.blush+6)}
+  else if(hit.z==="lips"){playCuteVoice("hu");RT.exprMode="poutLip";RT.exprTimer=1.0;say("Ưm~ sao lại chọc vào môi {me} thế, trêu {me} hả?");spawnFX(fx,fy,"heart");return}
+  else if(hit.z==="head"||hit.z==="cheek"||hit.z==="forehead"){
+    playCuteVoice(isRub?"hm":"giggle");
+    RT.exprMode=(!isRub&&hit.z==="cheek"&&Math.random()<.28)?"poutLip":"happy";
+    RT.exprTimer=.85;RT.headVY+=1.5;RT.headVA+=(hit.side||1)*1.4;state.blush=Math.min(100,state.blush+2.5);
+  }else{playCuteVoice("hm");RT.exprMode="happy";RT.exprTimer=.65}
+  for(let i=0;i<(isRub?2:4);i++)spawnFX(fx+(Math.random()*22-11),fy+(Math.random()*18-9),hit.z==="head"?"sparkle":"heart");
+  state.mood=Math.min(100,state.mood+4);state.coins+=4;addXP(4);
+  if(state.moodState!=="normal"&&(hit.z==="head"||hit.z==="cheek"||hit.z==="hand")&&coaxProgress(1,"xoa dỗ dịu dàng"))return;
+  say(pick(PET_LINES[hit.z]||PET_LINES.head));
+}
+
+function handleBath(cx,cy){
+  const r=stage.getBoundingClientRect(),x=cx-r.left,y=cy-r.top;
+  for(let i=0;i<3;i++)spawnFX(x+(Math.random()*26-13),y+(Math.random()*26-13),"bubble");
+  if(RT.bathProg<100){
+    RT.bathProg=Math.min(100,RT.bathProg+7);
+    $("bathProgressText").textContent=`🫧 Chà bọt: ${Math.round(RT.bathProg)}%`;
+    if(Math.random()<.28){playCuteVoice(Math.random()<.5?"giggle":"hm");RT.exprMode="happy";RT.exprTimer=.7;say(pick(["Hihi bọt xà phòng thơm mùi đào thích quá!","Nhột quá~ đừng thổi bọt lên mũi {me} nha!","Ấm áp thư giãn ghê á~"]))}
+    if(RT.bathProg>=100){$("bathProgressText").textContent="✨ Đã sạch thơm! Bấm Xả nước";toast("🫧 Đủ bọt rồi! Bấm 'Xả nước' nhé")}
+  }
+}
+$("bathDoneBtn").onclick=e=>{
+  e.stopPropagation();if(RT.bathProg<40){toast("Chà tay tạo thêm bọt đã nhé!");return}
+  state.hygiene=100;state.mood=Math.min(100,state.mood+15);state.coins+=25;addXP(18);
+  playCuteVoice("giggle");RT.exprMode="happy";RT.exprTimer=1.8;
+  for(let i=0;i<12;i++)spawnFX(stage.clientWidth*(.25+Math.random()*.5),stage.clientHeight*(.2+Math.random()*.6),"sparkle");
+  setActionMode("view");say("Phù~ Tắm xong sạch thơm mùi đào nhài rồi, dễ chịu quá đi!");toast("✨ Sạch sẽ 100%! +18 💖 +25 🪙");
+};
+
+stage.addEventListener("contextmenu",e=>e.preventDefault());
+stage.addEventListener("pointerdown",e=>{
+  if(e.target.closest(".stage-tools")||e.target.closest(".bath-bar")||e.target.closest("#petStageBtn"))return;
+  e.preventDefault();ensureAudio();
+  const r=stage.getBoundingClientRect();
+  spawnFX(e.clientX-r.left,e.clientY-r.top,RT.actMode==="bath"?"bubble":"sparkle");
+  if(RT.actMode==="bath"){RT.holding=true;RT.lastRub={x:e.clientX,y:e.clientY};handleBath(e.clientX,e.clientY)}
+  else if(RT.actMode==="kiss"){RT.holding=true;RT.holdStart=performance.now();RT.holdPt={x:e.clientX,y:e.clientY};RT.holdAcc=0;handleKiss(e.clientX,e.clientY,false)}
+  else{
+    // Both 'pet' AND 'view' modes allow direct touching & rubbing on iPhone!
+    RT.holding=true;RT.lastRub={x:e.clientX,y:e.clientY};RT.rubDist=0;
+    handlePet(e.clientX,e.clientY,false);
+  }
+});
+stage.addEventListener("pointermove",e=>{
+  if(!RT.holding)return;
+  if(RT.actMode==="kiss"){RT.holdPt={x:e.clientX,y:e.clientY};return}
+  if(!RT.lastRub){RT.lastRub={x:e.clientX,y:e.clientY};return}
+  RT.rubDist+=Math.hypot(e.clientX-RT.lastRub.x,e.clientY-RT.lastRub.y);RT.lastRub={x:e.clientX,y:e.clientY};
+  if(RT.rubDist>30){RT.rubDist=0;if(RT.actMode==="bath")handleBath(e.clientX,e.clientY);else handlePet(e.clientX,e.clientY,true)}
+});
+function stopHold(){
+  if(RT.holding&&RT.actMode==="kiss"&&(performance.now()-RT.holdStart)>420&&RT.holdPt)handleKiss(RT.holdPt.x,RT.holdPt.y,true);
+  RT.holding=false;RT.lastRub=null;RT.rubDist=0;
+}
+window.addEventListener("pointerup",stopHold);window.addEventListener("pointercancel",stopHold);
+
+/* =================== 60FPS ANIMATION & PARTICLES =================== */
+const fxList=[];
+function resizeFx(){const dpr=Math.min(window.devicePixelRatio||1,2);fxCanvas.width=stage.clientWidth*dpr;fxCanvas.height=stage.clientHeight*dpr;fctx.setTransform(dpr,0,0,dpr,0,0)}
+window.addEventListener("resize",resizeFx);resizeFx();
+function spawnFX(x,y,type="heart"){
+  fxList.push({x,y,type,vx:(Math.random()-.5)*(type==="bubble"?1.4:2.3),vy:-(.8+Math.random()*2),s:type==="bubble"?(6+Math.random()*9):(7+Math.random()*7),a:.95,d:.016+Math.random()*.012,r:(Math.random()-.5)*.5,vr:(Math.random()-.5)*.04,c:type==="bubble"?"#cceeff":type==="sparkle"?"#ffe066":pick(["#ff5e92","#ff85ad","#ffa8c6","#7ab3e6"])});
+}
+
+let lastT=performance.now();
+function tick(now){
+  const dt=Math.min(.05,(now-lastT)/1000);lastT=now;const t=now/1000;
+  if(RT.holding&&RT.actMode==="kiss"&&RT.holdPt&&(now-RT.holdStart)>320&&state.lv>=4){
+    RT.holdAcc+=dt;RT.exprMode="lightKiss";RT.exprTimer=.3;
+    if(RT.holdAcc>.24){RT.holdAcc=0;const r=stage.getBoundingClientRect();spawnFX(RT.holdPt.x-r.left+(Math.random()*20-10),RT.holdPt.y-r.top+(Math.random()*16-8),"heart");state.blush=Math.min(100,state.blush+2);updateHUD()}
+  }
+  const br=Math.sin(t*(2+(state.blush/100)*1.5));
+  const curM=RT.exprTimer>0?RT.exprMode:(state.moodState!=="normal"?state.moodState:"normal");
+  const isScary=(curM==="jealous"||curM==="furious");
+  $("bodyGroup").setAttribute("transform",`translate(0,${(br*1.0).toFixed(2)})`);
+  $("backHair").setAttribute("transform",`rotate(${(Math.sin(t*1.2)*.7).toFixed(2)} 200 48)`);
+
+  const k=125,damp=12,restA=isScary?0:(curM==="pout"||curM==="puff"?-2.4:-.8+Math.sin(t*1.1)*.8);
+  RT.headVA+=(-k*(RT.headA-restA)-damp*RT.headVA)*dt;RT.headA+=RT.headVA*dt;
+  RT.headVX+=(-k*RT.headX-damp*RT.headVX)*dt;RT.headX+=RT.headVX*dt;
+  RT.headVY+=(-k*RT.headY-damp*RT.headVY)*dt;RT.headY+=RT.headVY*dt;
+  RT.hairVA+=(-85*(RT.hairA+RT.headA*.3)-9*RT.hairVA)*dt;RT.hairA+=RT.hairVA*dt;
+
+  let jx=0,jy=0;
+  if(curM==="furious"){jx=(Math.random()-.5)*1.8;jy=(Math.random()-.5)*1.1}
+  else if(curM==="jealous"){jx=(Math.random()-.5)*.7}
+  else if(RT.tremble>.02){RT.tremble=Math.max(0,RT.tremble-dt*2.4);jx=(Math.random()-.5)*RT.tremble*1.3;jy=(Math.random()-.5)*RT.tremble}
+
+  $("headGroup").setAttribute("transform",`translate(${(RT.headX+jx).toFixed(2)},${(RT.headY+br*1.25+jy).toFixed(2)}) rotate(${RT.headA.toFixed(2)} 200 148)`);
+  $("frontHair").setAttribute("transform",`rotate(${RT.hairA.toFixed(2)} 200 50)`);
+  if(state.activePet)$("petSvg").style.transform=`translateY(${(Math.sin(t*3.2)*2.5).toFixed(1)}px)`;
+  if(RT.earFlare>0){RT.earFlare=Math.max(0,RT.earFlare-dt*.6);updateFaceVisuals()}
+  if(curM==="cry"){const ty=(t*18)%18;$("tearL").setAttribute("transform",`translate(0,${ty.toFixed(1)})`);$("tearR").setAttribute("transform",`translate(0,${((ty+8)%18).toFixed(1)})`)}
+  if(RT.exprTimer>0){RT.exprTimer-=dt;if(RT.exprTimer<=0){RT.exprMode="normal";updateFaceVisuals()}}
+
+  // Eyes + natural blink (unblinking glare when jealous/furious!)
+  let em="open";
+  if(curM==="happy")em="happy";
+  else if(curM==="squint")em="squint";
+  else if(!isScary){
+    RT.blinkN-=dt;if(RT.blinkN<=0&&RT.blinkP===0)RT.blinkP=.01;
+    if(RT.blinkP>0){RT.blinkP+=dt*8;if(RT.blinkP>=2){RT.blinkP=0;RT.blinkN=2.4+Math.random()*3.2}}
+    const bl=RT.blinkP>0?(RT.blinkP<1?RT.blinkP:2-RT.blinkP):0;
+    if(bl>.82)em="blink";
+    RT.lid+=(Math.max(RT.tLid,bl)-RT.lid)*Math.min(1,dt*14);
+  }else RT.lid+=(0-RT.lid)*Math.min(1,dt*14);
+  $("eyesOpen").style.display=em==="open"?"block":"none";
+  $("eyesHappy").style.display=em==="happy"?"block":"none";
+  $("eyesBlink").style.display=em==="blink"?"block":"none";
+  $("eyesSquint").style.display=em==="squint"?"block":"none";
+  const lp=(Math.max(0,RT.lid)*13).toFixed(2);
+  $("lidL").setAttribute("transform",`translate(0,${lp})`);$("lidR").setAttribute("transform",`translate(0,${lp})`);
+
+  if(RT.gazeTimer>0)RT.gazeTimer-=dt;
+  else if(curM==="normal")RT.tGazeX=state.blush>65?2:0;
+  RT.gazeX+=(RT.tGazeX-RT.gazeX)*Math.min(1,dt*8);
+  $("irisL").setAttribute("transform",`translate(${RT.gazeX.toFixed(2)},0)`);$("irisR").setAttribute("transform",`translate(${RT.gazeX.toFixed(2)},0)`);
+
+  RT.passiveT+=dt;
+  if(RT.passiveT>32){RT.passiveT=0;state.hunger=Math.max(10,state.hunger-2);state.hygiene=Math.max(15,state.hygiene-1.5);if(state.activePet)state.petHunger=Math.max(10,state.petHunger-2);updateHUD();saveState()}
+
+  fctx.clearRect(0,0,stage.clientWidth,stage.clientHeight);
+  for(let i=fxList.length-1;i>=0;i--){
+    const p=fxList[i];p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.a-=p.d;if(p.a<=0){fxList.splice(i,1);continue}
+    fctx.save();fctx.translate(p.x,p.y);fctx.rotate(p.r);fctx.globalAlpha=p.a;
+    if(p.type==="bubble"){fctx.strokeStyle="#fff";fctx.fillStyle="rgba(180,235,255,.45)";fctx.lineWidth=1.5;fctx.beginPath();fctx.arc(0,0,p.s*.55,0,Math.PI*2);fctx.fill();fctx.stroke()}
+    else if(p.type==="sparkle"){fctx.fillStyle=p.c;fctx.font=`${p.s+4}px sans-serif`;fctx.fillText("✦",-p.s/2,p.s/2)}
+    else{const s=p.s*.5;fctx.fillStyle=p.c;fctx.beginPath();fctx.moveTo(0,s*.6);fctx.bezierCurveTo(-s*1.4,-s*.3,-s*.9,-s*1.4,0,-s*.5);fctx.bezierCurveTo(s*.9,-s*1.4,s*1.4,-s*.3,0,s*.6);fctx.fill()}
+    fctx.restore();
+  }
+  requestAnimationFrame(tick);
+}
+
+/* =================== MODALS =================== */
+const modal=$("modalBackdrop"),sTitle=$("sheetTitle"),sTabs=$("sheetTabs"),sBody=$("sheetBody");
+function openModal(title,tabs,fn){
+  sTitle.textContent=title;sBody.innerHTML="";
+  if(tabs&&tabs.length){
+    sTabs.style.display="flex";sTabs.innerHTML="";
+    tabs.forEach((tb,i)=>{const b=document.createElement("button");b.className="tab-chip"+(i===0?" active":"");b.textContent=tb;b.onclick=()=>{sTabs.querySelectorAll(".tab-chip").forEach(x=>x.classList.remove("active"));b.classList.add("active");fn(i)};sTabs.appendChild(b)});
+    fn(0);
+  }else{sTabs.style.display="none";fn(0)}
+  modal.classList.add("open");
+}
+const closeModal=()=>modal.classList.remove("open");
+$("closeModalBtn").onclick=closeModal;modal.onclick=e=>{if(e.target===modal)closeModal()};
+
+function openChatModal(){
+  if(state.moodState!=="normal"){
+    openModal("💬 Bông đang không muốn trò chuyện",null,()=>{
+      sBody.innerHTML=`<div class="ev-card"><div class="ev-tag">${$("moodAlertPill").textContent}</div><div class="ev-text">Bông đang giữ im lặng hoặc rất khó chịu... Hãy dỗ bằng <b>✋ Xoa đầu/má</b> hoặc tặng <b>🧋 Sữa tươi trân châu đường đen</b> để Bông nguôi giận nhé!</div></div>`;
+    });playCuteVoice(state.moodState==="cry"?"sniff":"hu");return;
+  }
+  const avail=CHATS.filter(c=>c.lv<=state.lv);
+  let unseen=avail.filter(c=>!state.seenChats.includes(c.id));if(!unseen.length){state.seenChats=[];unseen=avail}
+  const ch=pick(unseen);state.seenChats.push(ch.id);
+  const opts=shuffle([{...ch.good,aff:16,mood:14,coin:22,tier:"good"},{...ch.mid,aff:10,mood:10,coin:14,tier:"mid"},{...ch.bad,aff:-16,mood:-22,coin:0,tier:"bad"}]);
+  openModal(`💬 Trò chuyện (${state.seenChats.length}/${avail.length})`,null,()=>{
+    sBody.innerHTML=`<div class="ev-card"><div class="ev-tag">Em Vi - Bông hỏi</div><div class="ev-text">"${fmt(ch.q)}"</div></div><div class="choice-list" id="chList"></div>`;
+    opts.forEach(o=>{
+      const b=document.createElement("button");b.className="choice-btn";b.textContent=fmt(o.t);
+      b.onclick=()=>{closeModal();state.mood=Math.min(100,Math.max(0,state.mood+o.mood));state.coins+=o.coin;addXP(o.aff);say(o.r);if(o.tier==="bad"){setMoodState(o.flag||1);toast(`💔 ${o.aff} 💖 Bông giận/buồn rồi!`)}else{setMoodState(o.tier==="good"?3:0);toast(`💖 +${o.aff} • +${o.coin} 🪙`)}};
+      $("chList").appendChild(b);
+    });
+  });
+}
+
+function openEventModal(forceId=null){
+  let ev=forceId?EVENTS.find(e=>e.id===forceId):null;
+  if(!ev){
+    if(state.lv>=2&&!state.petUnlocked&&Math.random()<.4)ev=pick(EVENTS.filter(e=>["e11","e12","e13","e14","e15"].includes(e.id)));
+    else{const pool=EVENTS.filter(e=>e.lv<=state.lv&&(e.loc==="any"||e.loc===state.loc));let unseen=pool.filter(e=>!state.seenEvents.includes(e.id));if(!unseen.length){state.seenEvents=[];unseen=pool}ev=pick(unseen)}
+  }
+  if(!state.seenEvents.includes(ev.id))state.seenEvents.push(ev.id);
+  const opts=shuffle([{...ev.good,aff:26,mood:22,coin:42,tier:"good"},{...ev.mid,aff:16,mood:14,coin:28,tier:"mid"},{...ev.bad,aff:-24,mood:-32,coin:0,tier:"bad"}]);
+  openModal(`✨ Sự kiện • ${ev.tag}`,null,()=>{
+    sBody.innerHTML=`<div class="ev-card"><div class="ev-tag">${ev.tag} (Lv.${ev.lv}+)</div><div class="ev-text">${fmt(ev.desc)}</div></div><div class="choice-list" id="evList"></div>`;
+    opts.forEach(o=>{
+      const b=document.createElement("button");b.className="choice-btn";b.textContent=fmt(o.t);
+      b.onclick=()=>{
+        closeModal();state.mood=Math.min(100,Math.max(0,state.mood+o.mood));state.coins+=o.coin;addXP(o.aff);say(o.r);
+        if(o.tier==="bad"){setMoodState(o.flag||1);toast(`💔 ${o.aff} 💖 Chọn sai rồi!`)}
+        else{
+          setMoodState(o.tier==="good"?3:0);toast(`✨ +${o.aff} 💖 • +${o.coin} 🪙`);
+          if(o.spec==="kiss"){state.kisses++;state.blush=Math.min(100,state.blush+18);playKissAudio(true);playCuteVoice("ah");for(let i=0;i<8;i++)spawnFX(stage.clientWidth*(.3+Math.random()*.4),stage.clientHeight*.32,"heart");updateHUD()}
+          if(o.spec==="pet"&&!state.petUnlocked){state.petUnlocked=true;const st=ev.id==="e13"?"g1":"c2";if(!state.petsOwned.includes(st))state.petsOwned.push(st);state.activePet=st;renderPetVisual();saveState();setTimeout(()=>toast("🐾 Đã mở khóa Thú Cưng & nhận nuôi bé đầu tiên!"),1500)}
+        }
+      };
+      $("evList").appendChild(b);
+    });
+  });
+}
+
+function openFoodModal(){
+  openModal("🧋 Ăn uống & Trà sữa (108 món)",FOOD_CATS,ci=>{
+    sBody.innerHTML=`<div class="item-grid" id="fdG"></div>`;
+    FOODS.filter(f=>f.cat===ci).forEach(f=>{
+      const c=document.createElement("div");c.className="item-card";
+      c.innerHTML=`<div class="item-top"><span>${f.ico} ${f.name}</span></div><div class="item-sub"><span>No +${f.hun} • 💖+${f.aff}</span><span style="color:var(--accent);font-weight:800">🪙 ${f.price}</span></div>`;
+      c.onclick=()=>{
+        if(state.coins<f.price){toast("Thiếu Xu rồi! Bấm 🪙 Kiếm Xu nhé");return}
+        state.coins-=f.price;state.hunger=Math.min(100,state.hunger+f.hun);state.mood=Math.min(100,state.mood+f.mood);addXP(f.aff);
+        playCuteVoice(f.fav?"giggle":"eat");RT.exprMode="happy";RT.exprTimer=1.5;
+        for(let i=0;i<6;i++)spawnFX(stage.clientWidth*(.35+Math.random()*.3),stage.clientHeight*.35,f.fav?"heart":"sparkle");
+        closeModal();
+        if(state.moodState!=="normal"&&coaxProgress(f.fav?4:2,f.name))return;
+        say(f.fav?"Áaaa Sữa tươi trân châu đường đen!! Đúng món {me} mê nhất luôn, cảm ơn {you} nhiều ơi là nhiều!!":pick([`Măm măm~ ${f.name} ngon xỉu luôn á {you}!`,`Oa đúng món {me} đang thèm, ăn cùng {you} ngon hơn hẳn!`,`Ngọt ngon quá trời, cảm ơn {you} cưng {me} nha~`]));
+        toast(`${f.ico} Đã cho Bông ăn! +${f.aff} 💖`);
+      };
+      $("fdG").appendChild(c);
+    });
+  });
+}
+
+function openClosetModal(){
+  setActionMode("view");
+  const keys=["dress","top","bottom","shoes","acc"],labs=["Váy/Set (23)","Áo (22)","Quần/Váy (22)","Giày (23)","Phụ kiện (23)"];
+  openModal("👗 Tủ đồ của Bông (113 món)",labs,ti=>{
+    const key=keys[ti],list=WARDROBE[key];sBody.innerHTML=`<div class="item-grid" id="clG"></div>`;
+    list.forEach(it=>{
+      const own=state.owned.includes(it.id),lock=state.lv<it.lv&&!own;
+      const eq=(key==="dress"&&state.eq.mode==="dress"&&state.eq.dress===it.id)||((key==="top"||key==="bottom")&&state.eq.mode==="sep"&&state.eq[key]===it.id)||((key==="shoes"||key==="acc")&&state.eq[key]===it.id);
+      const c=document.createElement("div");c.className=`item-card${eq?" equipped":""}${lock?" locked":""}`;
+      c.innerHTML=`<div class="item-top"><span>${it.name}</span><span class="swatch" style="background:${it.c1||"#888"}"></span></div><div class="item-sub"><span>${lock?`🔒 Lv.${it.lv}`:own?(eq?"✔ Đang mặc":"Đã có"):`Lv.${it.lv}`}</span><span style="color:var(--accent);font-weight:800">${own?"Mặc":`🪙 ${it.price}`}</span></div>`;
+      c.onclick=()=>{
+        if(lock){toast(`🔒 Cần Thiện cảm Lv.${it.lv} để mở!`);return}
+        if(!own){if(state.coins<it.price){toast("Chưa đủ Xu! Bấm 🪙 Kiếm Xu nhé");return}state.coins-=it.price;state.owned.push(it.id);addXP(12);toast(`🛍️ Đã mua ${it.name}! +12 💖`)}
+        if(key==="dress"){state.eq.mode="dress";state.eq.dress=it.id}
+        else if(key==="top"||key==="bottom"){state.eq.mode="sep";state.eq[key]=it.id}
+        else state.eq[key]=it.id;
+        renderCharacterVisuals();updateHUD();saveState();
+        playCuteVoice("giggle");RT.exprMode="happy";RT.exprTimer=1.2;
+        say(pick([`Mặc ${it.name} này nhìn {me} có xinh không {you}~`,`Hì hì {you} phối đồ tôn dáng quá đi!`,`Thích bộ này ghê, xoay một vòng cho {you} ngắm nè!`]));
+        sTabs.children[ti].click();
+      };
+      $("clG").appendChild(c);
+    });
+  });
+}
+
+function openMakeupModal(){
+  setActionMode("view");setZoom(true);
+  const keys=["lip","blush","eye","lens"],labs=["Son môi","Má hồng","Phấn mắt","Lens mắt"];
+  openModal("💄 Trang điểm cho Bông",labs,ti=>{
+    const key=keys[ti],list=MAKEUP[key];sBody.innerHTML=`<div class="item-grid" id="mkG"></div>`;
+    list.forEach(it=>{
+      const [id,name,price,col]=it,own=state.owned.includes(id)||price===0,eq=state.mk[key]===id;
+      const c=document.createElement("div");c.className=`item-card${eq?" equipped":""}`;
+      c.innerHTML=`<div class="item-top"><span>${name}</span><span class="swatch" style="background:${col.startsWith("url")?"#4f79a8":col}"></span></div><div class="item-sub"><span>${eq?"✔ Đang dùng":own?"Đã có":"Mỹ phẩm"}</span><span style="color:var(--accent);font-weight:800">${own?"Dùng":`🪙 ${price}`}</span></div>`;
+      c.onclick=()=>{
+        if(!own){if(state.coins<price){toast("Chưa đủ Xu!");return}state.coins-=price;state.owned.push(id);addXP(8)}
+        state.mk[key]=id;renderCharacterVisuals();updateHUD();saveState();playCuteVoice("hm");RT.exprMode="happy";RT.exprTimer=1.1;
+        say(`Đánh ${name} nhìn trong trẻo xinh quá {you} ơi~`);sTabs.children[ti].click();
+      };
+      $("mkG").appendChild(c);
+    });
+  });
+}
+
+function openMapModal(){
+  setActionMode("view");
+  openModal("🗺️ Bản đồ đi chơi cùng Bông (13 địa điểm)",null,()=>{
+    sBody.innerHTML=`<div class="item-grid" id="mpG"></div>`;
+    LOCATIONS.forEach(loc=>{
+      const lock=state.lv<loc.lv,cur=state.loc===loc.id;
+      const c=document.createElement("div");c.className=`item-card${cur?" equipped":""}${lock?" locked":""}`;
+      c.innerHTML=`<div class="item-top"><span>${loc.ico} ${loc.name}</span></div><div class="item-sub"><span>${lock?`🔒 Lv.${loc.lv}`:cur?"📍 Đang ở đây":"Đi chơi ngay"}</span><span>💖 +10</span></div>`;
+      c.onclick=()=>{
+        if(lock){toast(`🔒 Cần Lv.${loc.lv} để đi tới ${loc.name}!`);return}
+        state.loc=loc.id;renderLocationBg();state.mood=Math.min(100,state.mood+10);state.coins+=15;addXP(10);
+        playCuteVoice("giggle");RT.exprMode="happy";RT.exprTimer=1.3;say(pick(loc.lines));
+        if(loc.isCinema){
+          openModal("🎬 Chọn thể loại phim cùng Bông",null,()=>{
+            sBody.innerHTML=`<div class="ev-card"><div class="ev-tag">Rạp chiếu phim</div><div class="ev-text">Chọn thể loại phim muốn xem cùng Bông — mỗi thể loại sẽ mở ra tình huống riêng!</div></div><div class="choice-list" id="mvL"></div>`;
+            MOVIE_GENRES.forEach(mv=>{const b=document.createElement("button");b.className="choice-btn";b.textContent=mv.name;b.onclick=()=>{closeModal();setTimeout(()=>openEventModal(mv.evId),220)};$("mvL").appendChild(b)});
+          });return;
+        }
+        closeModal();
+        const locEvs=EVENTS.filter(e=>e.loc===loc.id&&e.lv<=state.lv);
+        if(locEvs.length&&Math.random()<.65)setTimeout(()=>openEventModal(pick(locEvs).id),420);
+        else toast(`${loc.ico} Đã đến ${loc.name}! +10 💖 +15 🪙`);
+      };
+      $("mpG").appendChild(c);
+    });
+  });
+}
+
+function openPetModal(){
+  if(state.lv<2){openModal("🐾 Thú Cưng",null,()=>{sBody.innerHTML=`<div class="ev-card"><div class="ev-tag">🔒 Cần Lv.2 (Quen biết)</div><div class="ev-text">Đạt Thiện cảm Lv.2 trở lên để mở khóa sự kiện gặp mèo/chó hoang cùng Bông nhé!</div></div>`});return}
+  if(!state.petUnlocked){
+    openModal("🐾 Mở khóa Thú Cưng",null,()=>{
+      sBody.innerHTML=`<div class="ev-card"><div class="ev-tag">✨ Đủ điều kiện!</div><div class="ev-text">Hãy dạo phố cùng Bông để kích hoạt ngay sự kiện gặp thú cưng nhé!</div></div><button class="choice-btn" id="goPetEv" style="text-align:center;border-color:var(--accent);color:var(--accent)">🐾 Đi dạo gặp thú cưng ngay!</button>`;
+      $("goPetEv").onclick=()=>{closeModal();openEventModal(pick(["e11","e12","e13","e14","e15"]))};
+    });return;
+  }
+  openModal("🐾 Thú Cưng (12 Mèo + 12 Chó)",["Bé cưng","12 Mèo","12 Chó","Đồ ăn & Đồ chơi"],idx=>{
+    if(idx===0){
+      const act=PETS.find(x=>x.id===state.activePet);
+      sBody.innerHTML=`<div class="ev-card"><div class="ev-tag">${act?`${act.type==="cat"?"🐱":"🐶"} ${act.name}`:"Chưa chọn"}</div><div class="ev-text">No: <b>${Math.round(state.petHunger)}%</b> • Vui: <b>${Math.round(state.petHappy)}%</b><br><small style="color:var(--muted)">Chạm trực tiếp vào bé cạnh chân Bông để xoa nhé!</small></div></div><div class="item-grid" id="mpet"></div>`;
+      state.petsOwned.forEach(pid=>{const p=PETS.find(x=>x.id===pid);if(!p)return;const c=document.createElement("div");c.className=`item-card${state.activePet===pid?" equipped":""}`;c.innerHTML=`<div class="item-top"><span>${p.type==="cat"?"🐱":"🐶"} ${p.name}</span><span class="swatch" style="background:${p.c1}"></span></div><div class="item-sub"><span>${state.activePet===pid?"✔ Đang ở cạnh Bông":"Chọn dắt ra"}</span></div>`;c.onclick=()=>{state.activePet=pid;renderPetVisual();saveState();sTabs.children[0].click()};$("mpet").appendChild(c)});
+    }else if(idx===1||idx===2){
+      const t=idx===1?"cat":"dog";sBody.innerHTML=`<div class="item-grid" id="psG"></div>`;
+      PETS.filter(p=>p.type===t).forEach(p=>{const own=state.petsOwned.includes(p.id),c=document.createElement("div");c.className=`item-card${state.activePet===p.id?" equipped":""}`;c.innerHTML=`<div class="item-top"><span>${t==="cat"?"🐱":"🐶"} ${p.name}</span><span class="swatch" style="background:${p.c1}"></span></div><div class="item-sub"><span>${own?"Đã nuôi":"Nhận nuôi"}</span><span style="color:var(--accent);font-weight:800">${own?"Chọn":`🪙 ${p.price}`}</span></div>`;c.onclick=()=>{if(!own){if(state.coins<p.price){toast("Chưa đủ Xu!");return}state.coins-=p.price;state.petsOwned.push(p.id);addXP(20);say(`Áaa thêm bé ${p.name} về nhà rồi!! Cưng xỉu luôn!`);toast(`🐾 Nhận nuôi ${p.name}! +20 💖`)}state.activePet=p.id;renderPetVisual();updateHUD();saveState();sTabs.children[idx].click()};$("psG").appendChild(c)});
+    }else{
+      sBody.innerHTML=`<div class="item-grid" id="piG"></div>`;
+      PET_SHOP.forEach(it=>{const c=document.createElement("div");c.className="item-card";c.innerHTML=`<div class="item-top"><span>${it.ico} ${it.name}</span></div><div class="item-sub"><span>${it.type==="food"?`No +${it.hun}`:`Vui +${it.hap}`}</span><span style="color:var(--accent);font-weight:800">🪙 ${it.price}</span></div>`;c.onclick=()=>{if(state.coins<it.price){toast("Thiếu Xu!");return}state.coins-=it.price;state.petHunger=Math.min(100,state.petHunger+it.hun);state.petHappy=Math.min(100,state.petHappy+it.hap);state.mood=Math.min(100,state.mood+8);addXP(8);playCuteVoice("giggle");closeModal();say(`Nhìn bé thích mê ${it.name} kìa {you}!`);toast(`${it.ico} Bé rất vui! +8 💖`)};$("piG").appendChild(c)});
+    }
+  });
+}
+
+$("petStageBtn").onclick=e=>{
+  e.stopPropagation();const r=stage.getBoundingClientRect();
+  for(let i=0;i<5;i++)spawnFX(e.clientX-r.left+(Math.random()*24-12),e.clientY-r.top-10,"heart");
+  state.petHappy=Math.min(100,state.petHappy+10);state.mood=Math.min(100,state.mood+4);state.coins+=5;addXP(3);playCuteVoice("giggle");
+  const p=PETS.find(x=>x.id===state.activePet);
+  say(p&&p.type==="cat"?`Bé ${p.name} đang rừ rừ thích {you} xoa bụng kìa!`:`Bé ${p?p.name:"cún"} vẫy đuôi tít mù thích {you} vuốt đầu kìa!`);
+};
+
+function openThemeModal(){
+  const th=[["default","🩵 Xanh Xám (Mặc định)","#4f79a8"],["sakura","🌸 Hồng Sakura","#ff5c8d"],["lavender","💜 Tím Lavender","#8e61eb"],["peach","🍑 Kem Đào","#f27657"],["night","🌙 Đêm Hồng","#ff6392"],["noir","🖤 Tối Giản Noir","#689ad4"]];
+  openModal("🎨 Giao diện & Thử nhanh biểu cảm",null,()=>{
+    sBody.innerHTML=`<div class="theme-grid" id="thG"></div>
+      <div style="margin:12px 0 6px;font-size:.72rem;font-weight:800;color:var(--muted)">🎭 TEST BIỂU CẢM NHANH:</div>
+      <div style="display:flex;flex-wrap:wrap;gap:5px" id="exTest"></div>
+      <div style="margin-top:14px"><button class="choice-btn" id="rstBtn" style="text-align:center;color:#e03462;border-color:rgba(224,52,98,.4)">↺ Chơi lại từ đầu (Reset)</button></div>`;
+    th.forEach(x=>{const b=document.createElement("button");b.className="theme-btn";b.innerHTML=`<span class="swatch" style="background:${x[2]}"></span><span>${x[1]}</span>`;b.onclick=()=>{state.theme=x[0];updateHUD();saveState();toast(`🎨 Đã đổi ${x[1]}`)};$("thG").appendChild(b)});
+    [["normal","😊 Tự nhiên"],["happy","🥰 Cười"],["lightKiss","💋 Hôn nhẹ"],["squint","😖 Nhíu mắt"],["poutLip","😗 Bĩu môi"],["puff","😤 Phồng má"],["pout","💢 Dỗi"],["jealous","🖤 Ghen tối mặt"],["furious","😡 Giận đáng sợ"],["cry","😢 Khóc"]].forEach(ex=>{
+      const b=document.createElement("button");b.className="tab-chip";b.textContent=ex[1];
+      b.onclick=()=>{closeModal();RT.exprMode=ex[0];RT.exprTimer=4;updateFaceVisuals()};
+      $("exTest").appendChild(b);
+    });
+    $("rstBtn").onclick=()=>{if(confirm("Reset toàn bộ tiến trình về Lv.1?")){localStorage.removeItem("emvi_bong_v2");state=JSON.parse(JSON.stringify(DEFAULT_STATE));setActionMode("view");renderLocationBg();renderCharacterVisuals();renderPetVisual();updateHUD();closeModal();say("Chào cậu... Mình là Vi, ở nhà hay gọi là Bông.");toast("↺ Đã reset sạch sẽ!")}};
+  });
+}
+
+document.querySelectorAll(".act-btn").forEach(btn=>{
+  btn.onclick=()=>{
+    ensureAudio();const a=btn.dataset.act;
+    if(a==="kiss")setActionMode(RT.actMode==="kiss"?"view":"kiss");
+    else if(a==="pet")setActionMode(RT.actMode==="pet"?"view":"pet");
+    else if(a==="bath")setActionMode(RT.actMode==="bath"?"view":"bath");
+    else if(a==="chat")openChatModal();
+    else if(a==="event")openEventModal();
+    else if(a==="food")openFoodModal();
+    else if(a==="closet")openClosetModal();
+    else if(a==="makeup")openMakeupModal();
+    else if(a==="map")openMapModal();
+    else if(a==="petmenu")openPetModal();
+  };
+});
+$("zoomToggleBtn").onclick=()=>setZoom(!RT.zoomed);
+$("themeBtn").onclick=openThemeModal;
+$("soundBtn").onclick=()=>{state.sound=!state.sound;updateHUD();saveState()};
+let lastWork=0;
+$("workBtn").onclick=()=>{const n=Date.now();if(n-lastWork<1000)return;lastWork=n;const e=45+state.lv*5;state.coins+=e;updateHUD();saveState();toast(`🪙 Kiếm được +${e} Xu!`);spawnFX(stage.clientWidth-45,stage.clientHeight-60,"sparkle")};
+
+renderLocationBg();renderCharacterVisuals();renderPetVisual();updateHUD();requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
